@@ -67,7 +67,7 @@ function renderFormatted(text: string): ReactNode[] {
       flushList()
       continue
     }
-    if (line.startsWith('- ')) {
+    if (line.startsWith('- ') || line.startsWith('* ')) {
       flushParagraph()
       list.push(line.slice(2))
       continue
