@@ -80,6 +80,7 @@ export function TopBar() {
               key={link.href}
               variant="ghost"
               size="sm"
+              nativeButton={false}
               render={<Link href={link.href}>{link.label}</Link>}
             />
           ))}

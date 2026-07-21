@@ -96,6 +96,7 @@ export function CampaignsSection() {
                       variant="ghost"
                       size="sm"
                       className="group/link px-0 text-primary"
+                      nativeButton={false}
                       render={
                         <a href={c.href} target="_blank" rel="noopener noreferrer" />
                       }

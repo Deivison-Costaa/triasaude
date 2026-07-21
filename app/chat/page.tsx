@@ -107,6 +107,7 @@ export default function ChatPage() {
           variant="ghost"
           size="icon"
           aria-label="Voltar para a home"
+          nativeButton={false}
           render={
             <Link href="/">
               <ArrowLeft className="size-5" />
