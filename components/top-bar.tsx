@@ -1,17 +1,15 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import {
   HeartPulse,
-  Search,
   LogOut,
   User as UserIcon,
   ClipboardList,
   Menu,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,6 +21,7 @@ import {
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { LoginDialog } from '@/components/login-dialog'
 import { HealthFormDialog } from '@/components/health-form-dialog'
+import { ThemeToggle } from '@/components/theme-toggle'
 import { useUser } from '@/lib/user-context'
 
 const NAV_LINKS = [
@@ -36,6 +35,14 @@ export function TopBar() {
   const { user, isLoggedIn, logout } = useUser()
   const [loginOpen, setLoginOpen] = useState(false)
   const [healthOpen, setHealthOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   const initials = user?.name
     ? user.name
@@ -46,8 +53,18 @@ export function TopBar() {
     : 'U'
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:gap-4 sm:px-6">
+    <header
+      className={`sticky top-0 z-40 border-b border-border/60 transition-all duration-300 ${
+        scrolled
+          ? 'bg-background/65 shadow-[var(--shadow-soft)] backdrop-blur-xl'
+          : 'bg-background/80 backdrop-blur-md'
+      }`}
+    >
+      <div
+        className={`mx-auto flex max-w-7xl items-center gap-3 px-4 transition-all duration-300 sm:gap-4 sm:px-6 ${
+          scrolled ? 'h-14' : 'h-16'
+        }`}
+      >
         <Link href="/" className="flex shrink-0 items-center gap-2">
           <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
             <HeartPulse className="size-5" />
@@ -56,16 +73,6 @@ export function TopBar() {
             Tria<span className="text-primary">Saúde</span>
           </span>
         </Link>
-
-        <div className="relative ml-2 hidden max-w-sm flex-1 md:block">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            type="search"
-            placeholder="Buscar sintomas, doenças, unidades..."
-            className="pl-9"
-            aria-label="Buscar"
-          />
-        </div>
 
         <nav className="ml-auto hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((link) => (
@@ -79,6 +86,7 @@ export function TopBar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 lg:ml-2">
+          <ThemeToggle />
           {isLoggedIn ? (
             <DropdownMenu>
               <DropdownMenuTrigger

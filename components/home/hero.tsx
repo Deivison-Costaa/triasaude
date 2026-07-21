@@ -1,28 +1,58 @@
-import Image from 'next/image'
+'use client'
+
 import Link from 'next/link'
-import { ArrowRight, ShieldCheck, Clock, Stethoscope } from 'lucide-react'
+import { ArrowRight, ShieldCheck, Clock, Stethoscope, Info } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { RevealGroup, RevealItem } from '@/components/motion/reveal'
+import { CountUp } from '@/components/motion/count-up'
+import { HeroVisual } from '@/components/home/hero-visual'
 
 export function Hero() {
   return (
     <section className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:py-20">
-        <div className="flex flex-col gap-6">
-          <span className="inline-flex w-fit items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
-            <Stethoscope className="size-4" />
-            Triagem inteligente e gratuita
-          </span>
-          <h1 className="text-balance text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-            Entenda seus sintomas e saiba{' '}
-            <span className="text-primary">para onde ir</span>
-          </h1>
-          <p className="max-w-md text-pretty text-lg leading-relaxed text-muted-foreground">
-            Converse com nosso assistente de triagem, receba orientações de
-            cuidado e encontre a unidade de saúde mais próxima de você.
-          </p>
+      {/* Aurora backdrop */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div
+          className="absolute -left-20 -top-32 size-[40rem] rounded-full bg-primary/20 blur-3xl dark:opacity-50"
+          style={{ animation: 'aurora-drift 14s ease-in-out infinite alternate' }}
+        />
+        <div
+          className="absolute -right-24 top-1/3 size-[40rem] rounded-full bg-[oklch(0.65_0.13_160)]/15 blur-3xl dark:opacity-50"
+          style={{ animation: 'aurora-drift 14s ease-in-out infinite alternate-reverse' }}
+        />
+      </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row">
+      <RevealGroup
+        initial="hidden"
+        animate="visible"
+        className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:py-20"
+      >
+        <div className="flex flex-col gap-6">
+          <RevealItem>
+            <span className="inline-flex w-fit items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
+              <Stethoscope className="size-4" />
+              Triagem inteligente, gratuita e imediata
+            </span>
+          </RevealItem>
+
+          <RevealItem>
+            <h1 className="text-balance text-4xl font-bold tracking-[-0.03em] leading-[1.05] sm:text-5xl lg:text-6xl">
+              Entenda seus sintomas. Descubra{' '}
+              <span className="text-gradient">o cuidado certo</span>.
+            </h1>
+          </RevealItem>
+
+          <RevealItem>
+            <p className="max-w-md text-pretty text-lg leading-relaxed text-muted-foreground">
+              Converse com nosso assistente, responda algumas perguntas e
+              receba em minutos uma orientação clara: cuidar em casa,
+              procurar uma UBS ou buscar emergência — com o mapa das
+              unidades mais próximas.
+            </p>
+          </RevealItem>
+
+          <RevealItem className="flex flex-col gap-3 sm:flex-row">
             <Link
               href="/chat"
               className={cn(buttonVariants({ size: 'lg' }), 'text-base')}
@@ -39,9 +69,9 @@ export function Hero() {
             >
               Ver unidades próximas
             </Link>
-          </div>
+          </RevealItem>
 
-          <div className="mt-2 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
+          <RevealItem className="mt-2 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
             <span className="flex items-center gap-2">
               <ShieldCheck className="size-4 text-primary" />
               Privado e seguro
@@ -54,47 +84,58 @@ export function Hero() {
               <Stethoscope className="size-4 text-primary" />
               Baseado em boas práticas
             </span>
-          </div>
+          </RevealItem>
         </div>
 
-        <div className="relative">
-          <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
-            <Image
-              src="/images/hero-health.png"
-              alt="Profissional de saúde conversando com um paciente"
-              width={720}
-              height={560}
-              priority
-              className="h-full w-full object-cover"
-            />
-          </div>
-        </div>
-      </div>
+        <RevealItem>
+          <HeroVisual />
+        </RevealItem>
+      </RevealGroup>
 
-      <div className="border-y border-border/60 bg-secondary/40">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-6 sm:px-6 md:grid-cols-4">
-          {[
-            { value: '+120', label: 'Sintomas mapeados' },
-            { value: '24/7', label: 'Atendimento do assistente' },
-            { value: '3', label: 'Níveis de urgência' },
-            { value: '100%', label: 'Gratuito para usar' },
-          ].map((stat) => (
-            <div key={stat.label} className="flex flex-col gap-1">
-              <span className="text-2xl font-bold text-primary">
-                {stat.value}
-              </span>
-              <span className="text-sm text-muted-foreground">
-                {stat.label}
-              </span>
-            </div>
-          ))}
-        </div>
+      <div className="relative border-y border-border/60 bg-secondary/40">
+        <div
+          aria-hidden
+          className="absolute inset-x-0 top-0 h-px bg-linear-135 from-[oklch(0.64_0.12_172)] to-[oklch(0.55_0.12_205)]"
+        />
+        <RevealGroup className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-6 sm:px-6 md:grid-cols-4">
+          <RevealItem className="flex flex-col gap-1">
+            <span className="text-2xl font-bold text-primary">
+              <CountUp value={120} prefix="+" />
+            </span>
+            <span className="text-sm text-muted-foreground">
+              Sintomas mapeados
+            </span>
+          </RevealItem>
+          <RevealItem className="flex flex-col gap-1">
+            <span className="text-2xl font-bold text-primary">24/7</span>
+            <span className="text-sm text-muted-foreground">
+              Atendimento do assistente
+            </span>
+          </RevealItem>
+          <RevealItem className="flex flex-col gap-1">
+            <span className="text-2xl font-bold text-primary">
+              <CountUp value={3} />
+            </span>
+            <span className="text-sm text-muted-foreground">
+              Níveis de urgência
+            </span>
+          </RevealItem>
+          <RevealItem className="flex flex-col gap-1">
+            <span className="text-2xl font-bold text-primary">
+              <CountUp value={100} suffix="%" />
+            </span>
+            <span className="text-sm text-muted-foreground">
+              Gratuito para usar
+            </span>
+          </RevealItem>
+        </RevealGroup>
       </div>
 
       <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6">
-        <p className="rounded-lg bg-muted/60 px-4 py-3 text-center text-xs text-muted-foreground">
-          Aviso: a TriaSaúde oferece orientação inicial e não substitui avaliação
-          médica presencial. Em emergências, ligue para o SAMU 192.
+        <p className="flex items-center justify-center gap-2 rounded-lg border border-level-2/30 bg-level-2/10 px-4 py-3 text-center text-xs text-foreground/80">
+          <Info className="size-4 shrink-0 text-level-2" />
+          Aviso: a TriaSaúde oferece orientação inicial e não substitui
+          avaliação médica presencial. Em emergências, ligue para o SAMU 192.
         </p>
       </div>
     </section>

@@ -21,7 +21,7 @@ export default function MapInner({ activeTypes }: MapInnerProps) {
       zoom={12}
       scrollWheelZoom={false}
       className="h-full w-full"
-      style={{ background: '#dfeceb' }}
+      style={{ background: 'var(--muted)' }}
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -33,10 +33,10 @@ export default function MapInner({ activeTypes }: MapInnerProps) {
           <CircleMarker
             key={f.id}
             center={[f.lat, f.lng]}
-            radius={10}
+            radius={9}
             pathOptions={{
               color: '#ffffff',
-              weight: 2,
+              weight: 2.5,
               fillColor: meta.color,
               fillOpacity: 1,
             }}

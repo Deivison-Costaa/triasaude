@@ -7,20 +7,19 @@ import { DefaultChatTransport } from 'ai'
 import {
   HeartPulse,
   ArrowLeft,
-  Lock,
-  Loader2,
   Stethoscope,
   ClipboardList,
-  Sparkles,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { MessageBubble } from '@/components/chat/message-bubble'
 import { ChatComposer } from '@/components/chat/chat-composer'
+import { TypingIndicator } from '@/components/chat/typing-indicator'
+import { UrgencyCard } from '@/components/chat/urgency-card'
+import { RevealGroup, RevealItem } from '@/components/motion/reveal'
 import { LoginDialog } from '@/components/login-dialog'
 import { HealthFormDialog } from '@/components/health-form-dialog'
 import { useUser } from '@/lib/user-context'
-
-const FREE_LIMIT = 3
+import type { UrgencyPayload } from '@/lib/triage-engine'
 
 const SUGGESTIONS = [
   'Estou com dor de cabeça e febre desde ontem',
@@ -29,11 +28,28 @@ const SUGGESTIONS = [
   'Meu filho está com tosse e coriza',
 ]
 
-function getText(message: { parts: Array<{ type: string; text?: string }> }) {
+const STEPS = [
+  '1 · Descreva os sintomas',
+  '2 · Responda perguntas rápidas',
+  '3 · Receba sua orientação',
+]
+
+type ChatUIMessage = {
+  id: string
+  role: string
+  parts: Array<{ type: string; text?: string; data?: unknown }>
+}
+
+function getText(message: ChatUIMessage) {
   return message.parts
     .filter((p) => p.type === 'text')
     .map((p) => p.text ?? '')
     .join('')
+}
+
+function getUrgency(message: ChatUIMessage): UrgencyPayload | undefined {
+  const part = message.parts.find((p) => p.type === 'data-urgency')
+  return part ? (part.data as UrgencyPayload) : undefined
 }
 
 export default function ChatPage() {
@@ -57,9 +73,6 @@ export default function ChatPage() {
   const [loginOpen, setLoginOpen] = useState(false)
   const [healthOpen, setHealthOpen] = useState(false)
 
-  const userMessageCount = messages.filter((m) => m.role === 'user').length
-  const remaining = Math.max(0, FREE_LIMIT - userMessageCount)
-  const gated = !isLoggedIn && userMessageCount >= FREE_LIMIT
   const isStreaming = status === 'submitted' || status === 'streaming'
 
   const bottomRef = useRef<HTMLDivElement>(null)
@@ -78,10 +91,6 @@ export default function ChatPage() {
   function trySend(text: string) {
     const value = text.trim()
     if (!value || isStreaming) return
-    if (!isLoggedIn && userMessageCount >= FREE_LIMIT) {
-      setLoginOpen(true)
-      return
-    }
     sendMessage({ text: value })
     setInput('')
   }
@@ -93,7 +102,7 @@ export default function ChatPage() {
   return (
     <div className="flex h-svh flex-col bg-background">
       {/* Cabeçalho */}
-      <header className="flex h-14 shrink-0 items-center gap-3 border-b border-border px-4">
+      <header className="flex h-14 shrink-0 items-center gap-3 border-b border-border/60 bg-background/80 px-4 backdrop-blur-md">
         <Button
           variant="ghost"
           size="icon"
@@ -137,33 +146,33 @@ export default function ChatPage() {
           {messages.length === 0 ? (
             <EmptyState onPick={trySend} disabled={isStreaming} />
           ) : (
-            messages.map((m) => (
-              <MessageBubble
-                key={m.id}
-                role={m.role === 'user' ? 'user' : 'assistant'}
-                initials={initials}
-              >
-                {getText(m) || (
-                  <span className="text-muted-foreground">...</span>
-                )}
-              </MessageBubble>
-            ))
+            messages.map((m) => {
+              const message = m as ChatUIMessage
+              const urgency = getUrgency(message)
+              const isUser = message.role === 'user'
+              return (
+                <div key={message.id} className="flex flex-col gap-2">
+                  <MessageBubble
+                    role={isUser ? 'user' : 'assistant'}
+                    content={getText(message)}
+                    initials={initials}
+                  />
+                  {urgency && (
+                    <div className="ml-11 mr-11 sm:mr-0">
+                      <UrgencyCard urgency={urgency} />
+                    </div>
+                  )}
+                </div>
+              )
+            })
           )}
 
-          {status === 'submitted' && (
-            <MessageBubble role="assistant">
-              <span className="flex items-center gap-2 text-muted-foreground">
-                <Loader2 className="size-4 animate-spin" />
-                Analisando...
-              </span>
-            </MessageBubble>
-          )}
+          {status === 'submitted' && <TypingIndicator />}
 
           {error && (
             <div className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
-              Ocorreu um erro ao falar com o assistente. Verifique se a chave da
-              API do Gemini foi configurada no arquivo .env.local e tente
-              novamente.
+              Ocorreu um erro ao falar com o assistente. Tente novamente em
+              instantes.
             </div>
           )}
 
@@ -174,49 +183,13 @@ export default function ChatPage() {
       {/* Área de entrada */}
       <div className="shrink-0 border-t border-border bg-background">
         <div className="mx-auto w-full max-w-3xl px-4 py-4">
-          {!isLoggedIn &&
-            (gated ? (
-              <div className="mb-3 flex flex-col items-start gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-start gap-3">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    <Lock className="size-4" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-medium">
-                      Você usou suas 3 perguntas gratuitas
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                      Entre na sua conta para continuar a triagem e receber
-                      orientações personalizadas.
-                    </p>
-                  </div>
-                </div>
-                <Button
-                  className="shrink-0"
-                  onClick={() => setLoginOpen(true)}
-                >
-                  Entrar para continuar
-                </Button>
-              </div>
-            ) : (
-              <p className="mb-2 flex items-center gap-1.5 text-center text-xs text-muted-foreground">
-                <Sparkles className="size-3.5 text-primary" />
-                {remaining} de {FREE_LIMIT} perguntas gratuitas restantes
-              </p>
-            ))}
-
           <ChatComposer
             value={input}
             onChange={setInput}
             onSubmit={() => trySend(input)}
             onStop={stop}
             isStreaming={isStreaming}
-            disabled={gated}
-            placeholder={
-              gated
-                ? 'Entre para continuar a conversa...'
-                : 'Descreva o que você está sentindo...'
-            }
+            placeholder="Descreva o que você está sentindo..."
           />
           <p className="mt-2 text-center text-xs text-muted-foreground">
             Orientação inicial e educativa. Não substitui avaliação médica. Em
@@ -229,7 +202,7 @@ export default function ChatPage() {
         open={loginOpen}
         onOpenChange={setLoginOpen}
         title="Continue sua triagem"
-        description="Entre ou crie uma conta para fazer mais perguntas e personalizar o atendimento."
+        description="Entre ou crie uma conta para acompanhar seu histórico e personalizar o atendimento."
         onLoggedIn={handleLoggedIn}
       />
       <HealthFormDialog open={healthOpen} onOpenChange={setHealthOpen} />
@@ -251,25 +224,50 @@ function EmptyState({
       </span>
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-bold tracking-tight">
-          Vamos começar sua triagem
+          Vamos entender o que você está sentindo
         </h1>
         <p className="max-w-md text-pretty text-muted-foreground">
           Conte o que você está sentindo. Vou fazer algumas perguntas e ajudar a
           entender o nível de cuidado ideal.
         </p>
       </div>
-      <div className="grid w-full max-w-xl gap-3 sm:grid-cols-2">
-        {SUGGESTIONS.map((s) => (
-          <button
-            key={s}
-            onClick={() => onPick(s)}
-            disabled={disabled}
-            className="rounded-2xl border border-border bg-card p-4 text-left text-sm leading-relaxed shadow-sm transition-colors hover:border-primary/40 hover:bg-muted disabled:opacity-60"
-          >
-            {s}
-          </button>
+
+      <RevealGroup
+        initial="hidden"
+        animate="visible"
+        className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-medium text-muted-foreground sm:text-sm"
+      >
+        {STEPS.map((step, i) => (
+          <span key={step} className="flex items-center gap-2">
+            <RevealItem className="rounded-full border border-border bg-card px-3 py-1.5">
+              {step}
+            </RevealItem>
+            {i < STEPS.length - 1 && (
+              <span aria-hidden className="text-muted-foreground/40">
+                →
+              </span>
+            )}
+          </span>
         ))}
-      </div>
+      </RevealGroup>
+
+      <RevealGroup
+        initial="hidden"
+        animate="visible"
+        className="grid w-full max-w-xl gap-3 sm:grid-cols-2"
+      >
+        {SUGGESTIONS.map((s) => (
+          <RevealItem key={s}>
+            <button
+              onClick={() => onPick(s)}
+              disabled={disabled}
+              className="w-full rounded-2xl border border-border bg-card p-4 text-left text-sm leading-relaxed shadow-[var(--shadow-soft)] transition-colors hover:border-primary/40 hover:bg-muted disabled:opacity-60"
+            >
+              {s}
+            </button>
+          </RevealItem>
+        ))}
+      </RevealGroup>
     </div>
   )
 }

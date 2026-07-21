@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ClipboardList } from 'lucide-react'
+import { ClipboardList, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -49,9 +49,9 @@ export function HealthFormDialog({
             <ClipboardList className="size-6" />
           </div>
           <DialogTitle className="text-xl">Seus dados de saúde</DialogTitle>
-          <DialogDescription>
-            Essas informações ajudam a triagem a ser mais precisa. Preencha o que
-            souber — todos os campos são opcionais.
+          <DialogDescription className="leading-relaxed">
+            Essas informações ajudam a triagem a ser mais precisa e cuidadosa
+            com você. Preencha o que souber — todos os campos são opcionais.
           </DialogDescription>
         </DialogHeader>
 
@@ -156,6 +156,12 @@ export function HealthFormDialog({
               rows={2}
             />
           </Field>
+
+          <p className="flex items-start gap-1.5 border-t pt-3 text-xs leading-relaxed text-muted-foreground">
+            <ShieldCheck className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+            Demonstração — seus dados ficam apenas neste navegador, em nenhum
+            servidor.
+          </p>
 
           <DialogFooter className="gap-2 sm:gap-0">
             <Button

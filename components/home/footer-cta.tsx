@@ -1,5 +1,10 @@
+'use client'
+
 import Link from 'next/link'
 import { HeartPulse, ArrowRight, Phone } from 'lucide-react'
+import { motion } from 'motion/react'
+import { Reveal, RevealGroup, RevealItem } from '@/components/motion/reveal'
+import { SPRING } from '@/lib/motion'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -14,32 +19,50 @@ export function FooterCta() {
     <>
       <section className="py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col items-center gap-6 rounded-3xl bg-primary px-6 py-12 text-center text-primary-foreground sm:px-12">
-            <h2 className="max-w-2xl text-balance text-3xl font-bold tracking-tight sm:text-4xl">
-              Não sabe se deve procurar um médico?
-            </h2>
-            <p className="max-w-xl text-pretty text-primary-foreground/85">
-              Faça uma triagem rápida e gratuita. Em poucos minutos você recebe
-              orientação sobre o nível de cuidado ideal.
-            </p>
-            <Link
-              href="/chat"
-              className={cn(
-                buttonVariants({ size: 'lg', variant: 'secondary' }),
-                'text-base',
-              )}
-            >
-              Começar triagem
-              <ArrowRight className="size-5" />
-            </Link>
-          </div>
+          <Reveal className="relative isolate overflow-hidden rounded-3xl bg-linear-135 from-[oklch(0.64_0.12_172)] to-[oklch(0.55_0.12_205)] px-6 py-12 text-center text-primary-foreground sm:px-12">
+            {/* Aurora backdrop — mesmos blobs do hero, único gradiente/efeito reaproveitado */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -top-24 -left-20 size-[40rem] animate-[aurora-drift_14s_ease-in-out_infinite_alternate] rounded-full bg-primary/20 blur-3xl dark:bg-primary/10"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -bottom-24 -right-16 size-[40rem] animate-[aurora-drift_14s_ease-in-out_infinite_alternate] rounded-full bg-[oklch(0.65_0.13_160)]/15 blur-3xl [animation-delay:-7s] dark:bg-[oklch(0.65_0.13_160)]/8"
+            />
+
+            <div className="relative flex flex-col items-center gap-6">
+              <h2 className="max-w-2xl text-balance text-3xl font-bold tracking-tight sm:text-4xl">
+                Não sabe se deve procurar um médico?
+              </h2>
+              <p className="max-w-xl text-pretty text-primary-foreground/85">
+                Faça uma triagem rápida e gratuita. Em poucos minutos você
+                recebe orientação sobre o nível de cuidado ideal.
+              </p>
+              <motion.div
+                whileHover={{ scale: 1.03 }}
+                transition={SPRING}
+                className="inline-block"
+              >
+                <Link
+                  href="/chat"
+                  className={cn(
+                    buttonVariants({ size: 'lg', variant: 'secondary' }),
+                    'text-base',
+                  )}
+                >
+                  Começar triagem
+                  <ArrowRight className="size-5" />
+                </Link>
+              </motion.div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
       <footer className="border-t border-border bg-secondary/30">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-            <div className="flex flex-col gap-3">
+          <RevealGroup className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            <RevealItem y={12} className="flex flex-col gap-3">
               <Link href="/" className="flex items-center gap-2">
                 <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                   <HeartPulse className="size-5" />
@@ -49,44 +72,65 @@ export function FooterCta() {
                 </span>
               </Link>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                Orientação inicial de saúde e triagem inteligente. Não substitui
-                atendimento médico presencial.
+                Triagem inteligente e educação em saúde para você decidir o
+                próximo passo com segurança.
               </p>
-            </div>
+            </RevealItem>
 
-            <div className="flex flex-col gap-3">
+            <RevealItem y={12} className="flex flex-col gap-3">
               <h3 className="text-sm font-semibold">Navegação</h3>
               <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
-                <li><Link href="#informacoes" className="hover:text-foreground">Informações</Link></li>
-                <li><Link href="#prevencao" className="hover:text-foreground">Prevenção</Link></li>
-                <li><Link href="#mapa" className="hover:text-foreground">Unidades de saúde</Link></li>
-                <li><Link href="/chat" className="hover:text-foreground">Triagem</Link></li>
+                <li>
+                  <Link href="#informacoes" className="hover:text-foreground">
+                    Informações
+                  </Link>
+                </li>
+                <li>
+                  <Link href="#prevencao" className="hover:text-foreground">
+                    Prevenção
+                  </Link>
+                </li>
+                <li>
+                  <Link href="#mapa" className="hover:text-foreground">
+                    Unidades de saúde
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/chat" className="hover:text-foreground">
+                    Triagem
+                  </Link>
+                </li>
               </ul>
-            </div>
+            </RevealItem>
 
-            <div className="flex flex-col gap-3">
+            <RevealItem y={12} className="flex flex-col gap-3">
               <h3 className="text-sm font-semibold">Emergências</h3>
               <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
                 {EMERGENCIES.map((e) => (
                   <li key={e.number} className="flex items-center gap-2">
                     <Phone className="size-4 text-primary" />
-                    {e.label}: <span className="font-semibold text-foreground">{e.number}</span>
+                    {e.label}:{' '}
+                    <span className="font-semibold text-foreground">
+                      {e.number}
+                    </span>
                   </li>
                 ))}
               </ul>
-            </div>
+            </RevealItem>
 
-            <div className="flex flex-col gap-3">
+            <RevealItem y={12} className="flex flex-col gap-3">
               <h3 className="text-sm font-semibold">Aviso importante</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                As informações desta plataforma têm caráter educativo. Em caso de
-                emergência, procure imediatamente um serviço de saúde.
+                As informações desta plataforma têm caráter educativo. Em caso
+                de emergência, procure imediatamente um serviço de saúde.
+                Projeto acadêmico com dados de demonstração.
               </p>
-            </div>
-          </div>
+            </RevealItem>
+          </RevealGroup>
 
           <div className="mt-10 border-t border-border pt-6 text-center text-xs text-muted-foreground">
-            © {new Date().getFullYear()} TriaSaúde. Todos os direitos reservados.
+            © {new Date().getFullYear()} TriaSaúde. Todos os direitos
+            reservados.
           </div>
         </div>
       </footer>

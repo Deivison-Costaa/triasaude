@@ -3,7 +3,9 @@
 import { useMemo, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { MapPin, Phone, Clock, Loader2 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { motion, useReducedMotion, type Variants } from 'motion/react'
+import { Reveal, RevealGroup, RevealItem } from '@/components/motion/reveal'
+import { STAGGER, SPRING } from '@/lib/motion'
 import {
   FACILITIES,
   FACILITY_META,
@@ -23,6 +25,7 @@ const MapInner = dynamic(() => import('@/components/home/map-inner'), {
 
 export function HealthMap() {
   const [activeTypes, setActiveTypes] = useState<FacilityType[]>(ALL_TYPES)
+  const shouldReduceMotion = useReducedMotion()
 
   function toggle(type: FacilityType) {
     setActiveTypes((prev) =>
@@ -37,10 +40,15 @@ export function HealthMap() {
     [activeTypes],
   )
 
+  // Stagger mais curto (linhas de lista) e sem transform quando reduced motion.
+  const listVariants: Variants = shouldReduceMotion
+    ? { hidden: {}, visible: {} }
+    : { hidden: {}, visible: { transition: { staggerChildren: STAGGER.lines } } }
+
   return (
     <section id="mapa" className="scroll-mt-20 py-14 md:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mb-8 flex flex-col gap-3">
+        <Reveal className="mb-8 flex flex-col gap-3">
           <span className="text-sm font-semibold uppercase tracking-wide text-primary">
             Unidades de saúde
           </span>
@@ -51,15 +59,17 @@ export function HealthMap() {
             Hospitais, unidades de trauma, clínicas e UBS na sua região. Filtre
             por tipo de atendimento.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mb-5 flex flex-wrap gap-2">
+        <Reveal delay={0.05} className="mb-5 flex flex-wrap gap-2">
           {ALL_TYPES.map((type) => {
             const active = activeTypes.includes(type)
             return (
-              <button
+              <motion.button
                 key={type}
+                type="button"
                 onClick={() => toggle(type)}
+                whileTap={{ scale: 0.95 }}
                 className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
                   active
                     ? 'border-transparent bg-primary text-primary-foreground'
@@ -72,56 +82,68 @@ export function HealthMap() {
                   style={{ backgroundColor: FACILITY_META[type].color }}
                 />
                 {FACILITY_META[type].label}
-              </button>
+              </motion.button>
             )
           })}
-        </div>
+        </Reveal>
 
         <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
-          <div className="h-[420px] overflow-hidden rounded-3xl border border-border shadow-sm">
+          {/* Wrapper do mapa anima SÓ opacity — nunca transform/scale no container Leaflet. */}
+          <Reveal
+            y={0}
+            className="h-[420px] overflow-hidden rounded-3xl border border-border shadow-sm"
+          >
             <MapInner activeTypes={activeTypes} />
-          </div>
+          </Reveal>
 
-          <div className="flex max-h-[420px] flex-col gap-3 overflow-y-auto pr-1">
+          <RevealGroup
+            key={activeTypes.join(',')}
+            variants={listVariants}
+            className="flex max-h-[420px] flex-col gap-3 overflow-y-auto pr-1"
+          >
             {visible.length === 0 && (
-              <p className="rounded-2xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
-                Selecione ao menos um tipo de unidade para ver os resultados.
-              </p>
+              <RevealItem className="rounded-2xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
+                Nenhum filtro ativo. Toque em um tipo de unidade acima para
+                vê-las no mapa.
+              </RevealItem>
             )}
             {visible.map((f) => {
               const meta = FACILITY_META[f.type]
               return (
-                <article
-                  key={f.id}
-                  className="rounded-2xl border border-border bg-card p-4 shadow-sm"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-semibold leading-snug">{f.name}</h3>
-                    <span
-                      className="mt-1 shrink-0 rounded-full px-2 py-0.5 text-xs font-medium text-white"
-                      style={{ backgroundColor: meta.color }}
-                    >
-                      {meta.label}
-                    </span>
-                  </div>
-                  <ul className="mt-3 flex flex-col gap-1.5 text-sm text-muted-foreground">
-                    <li className="flex items-center gap-2">
-                      <MapPin className="size-4 shrink-0 text-primary" />
-                      {f.address}
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <Phone className="size-4 shrink-0 text-primary" />
-                      {f.phone}
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <Clock className="size-4 shrink-0 text-primary" />
-                      {f.hours}
-                    </li>
-                  </ul>
-                </article>
+                <RevealItem key={f.id}>
+                  <motion.article
+                    whileHover={{ y: -3 }}
+                    transition={SPRING}
+                    className="rounded-2xl border border-border bg-card p-4 shadow-[var(--shadow-soft)] transition-shadow duration-300 hover:shadow-[var(--shadow-lift)]"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="font-semibold leading-snug">{f.name}</h3>
+                      <span
+                        className="mt-1 shrink-0 rounded-full px-2 py-0.5 text-xs font-medium text-white"
+                        style={{ backgroundColor: meta.color }}
+                      >
+                        {meta.label}
+                      </span>
+                    </div>
+                    <ul className="mt-3 flex flex-col gap-1.5 text-sm text-muted-foreground">
+                      <li className="flex items-center gap-2">
+                        <MapPin className="size-4 shrink-0 text-primary" />
+                        {f.address}
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <Phone className="size-4 shrink-0 text-primary" />
+                        {f.phone}
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <Clock className="size-4 shrink-0 text-primary" />
+                        {f.hours}
+                      </li>
+                    </ul>
+                  </motion.article>
+                </RevealItem>
               )
             })}
-          </div>
+          </RevealGroup>
         </div>
       </div>
     </section>

@@ -15,10 +15,10 @@ export const FACILITY_META: Record<
   FacilityType,
   { label: string; color: string }
 > = {
-  hospital: { label: 'Hospital', color: '#e0563f' },
-  trauma: { label: 'Trauma / UPA', color: '#e08a2b' },
-  clinica: { label: 'Clínica', color: '#3b82c4' },
-  ubs: { label: 'Unidade Básica (UBS)', color: '#2fa39a' },
+  hospital: { label: 'Hospital', color: '#d64541' },
+  trauma: { label: 'Trauma / UPA', color: '#df8f2d' },
+  clinica: { label: 'Clínica', color: '#4a7fc1' },
+  ubs: { label: 'Unidade Básica (UBS)', color: '#2f9e97' },
 }
 
 // Dados de exemplo (região de São Paulo) para demonstração do mapa.

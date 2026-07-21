@@ -2,6 +2,7 @@
 
 import { useRef } from 'react'
 import { ArrowUp, Square } from 'lucide-react'
+import { motion } from 'motion/react'
 import { cn } from '@/lib/utils'
 
 type ChatComposerProps = {
@@ -52,7 +53,7 @@ export function ChatComposer({
   }
 
   return (
-    <div className="rounded-3xl border border-border bg-card p-2 shadow-sm focus-within:ring-2 focus-within:ring-ring">
+    <div className="rounded-3xl border border-border bg-card p-2 shadow-sm transition-shadow duration-300 focus-within:shadow-[var(--shadow-lift)] focus-within:ring-2 focus-within:ring-ring">
       <div className="flex items-end gap-2">
         <textarea
           ref={textareaRef}
@@ -76,11 +77,12 @@ export function ChatComposer({
             <Square className="size-4 fill-current" />
           </button>
         ) : (
-          <button
+          <motion.button
             type="button"
             onClick={submit}
             disabled={disabled || !value.trim()}
             aria-label="Enviar mensagem"
+            whileTap={{ scale: 0.9 }}
             className={cn(
               'flex size-10 shrink-0 items-center justify-center rounded-full transition-colors',
               disabled || !value.trim()
@@ -89,7 +91,7 @@ export function ChatComposer({
             )}
           >
             <ArrowUp className="size-5" />
-          </button>
+          </motion.button>
         )}
       </div>
     </div>

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { HeartPulse, Loader2 } from 'lucide-react'
+import { HeartPulse, Loader2, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -26,7 +26,7 @@ export function LoginDialog({
   open,
   onOpenChange,
   title = 'Entrar na TriaSaúde',
-  description = 'Acesse sua conta para continuar.',
+  description = 'Acesse sua conta para continuar sua triagem com mais cuidado e atenção.',
   onLoggedIn,
 }: LoginDialogProps) {
   const { login } = useUser()
@@ -60,7 +60,9 @@ export function LoginDialog({
             <HeartPulse className="size-6" />
           </div>
           <DialogTitle className="text-xl">{title}</DialogTitle>
-          <DialogDescription>{description}</DialogDescription>
+          <DialogDescription className="leading-relaxed">
+            {description}
+          </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -114,6 +116,11 @@ export function LoginDialog({
           >
             {mode === 'login' ? 'Cadastre-se' : 'Entrar'}
           </button>
+        </p>
+
+        <p className="flex items-start justify-center gap-1.5 border-t pt-3 text-center text-xs leading-relaxed text-muted-foreground">
+          <ShieldCheck className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+          Demonstração — seus dados ficam apenas neste navegador.
         </p>
       </DialogContent>
     </Dialog>
