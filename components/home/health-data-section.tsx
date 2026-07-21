@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import {
   Stethoscope,
   Building2,
@@ -11,12 +12,15 @@ import {
   Brain,
   Activity,
   Syringe,
+  Newspaper,
 } from 'lucide-react'
 import { motion } from 'motion/react'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Reveal, RevealGroup, RevealItem } from '@/components/motion/reveal'
 import { CountUp } from '@/components/motion/count-up'
 import { SPRING } from '@/lib/motion'
+import { NewsDialog } from '@/components/home/news-dialog'
+import { HEALTH_NEWS, type HealthNewsTopicKey } from '@/lib/health-news'
 
 type StatTile = {
   icon: typeof Stethoscope
@@ -27,6 +31,7 @@ type StatTile = {
   label: string
   detail: string
   source: string
+  topicKey: HealthNewsTopicKey
 }
 
 const STATS: StatTile[] = [
@@ -38,6 +43,7 @@ const STATS: StatTile[] = [
     label: 'da população depende diretamente do SUS',
     detail: '2,8 bilhões de atendimentos por ano no país.',
     source: 'Fonte: Agência Brasil (EBC), 2025',
+    topicKey: 'sus',
   },
   {
     icon: Building2,
@@ -47,6 +53,7 @@ const STATS: StatTile[] = [
     label: 'Unidades Básicas de Saúde em funcionamento',
     detail: 'Presentes em 5.565 municípios brasileiros.',
     source: 'Fonte: Ministério da Saúde / FAPESP, 2025',
+    topicKey: 'sus',
   },
   {
     icon: Users,
@@ -56,6 +63,7 @@ const STATS: StatTile[] = [
     label: 'de cobertura da Estratégia Saúde da Família',
     detail: 'Mais de 52 mil equipes atuando em 5,5 mil municípios.',
     source: 'Fonte: Ministério da Saúde / Fiocruz Radis, 2024',
+    topicKey: 'sus',
   },
   {
     icon: Siren,
@@ -65,6 +73,7 @@ const STATS: StatTile[] = [
     label: 'da população já é coberta pelo SAMU 192',
     detail: 'Mais de 190 milhões de pessoas em 4.206 municípios.',
     source: 'Fonte: Ministério da Saúde, 2024/2025',
+    topicKey: 'sus',
   },
   {
     icon: Microscope,
@@ -74,6 +83,7 @@ const STATS: StatTile[] = [
     label: 'novos casos de câncer estimados por ano',
     detail: 'Estimativa oficial para o triênio 2023–2025.',
     source: 'Fonte: INCA, 2023-2025',
+    topicKey: 'cancer',
   },
   {
     icon: HeartPulse,
@@ -83,6 +93,7 @@ const STATS: StatTile[] = [
     label: 'de chance de cura no câncer de mama',
     detail: 'Quando o diagnóstico é feito precocemente.',
     source: 'Fonte: FEMAMA / Febrasgo, 2024',
+    topicKey: 'cancer',
   },
   {
     icon: Bug,
@@ -91,6 +102,7 @@ const STATS: StatTile[] = [
     label: 'óbitos confirmados por dengue em 2024',
     detail: 'Ano com o maior número de casos já registrado no país.',
     source: 'Fonte: Ministério da Saúde (Poder360), 2024',
+    topicKey: 'dengue',
   },
   {
     icon: Brain,
@@ -100,6 +112,7 @@ const STATS: StatTile[] = [
     label: 'da população relata sofrer de ansiedade',
     detail: 'E 12,7% convive com depressão, segundo o mesmo estudo.',
     source: 'Fonte: Covitel (Vital Strategies/UFPel), 2023',
+    topicKey: 'mental',
   },
   {
     icon: Activity,
@@ -109,6 +122,7 @@ const STATS: StatTile[] = [
     label: 'dos adultos brasileiros têm hipertensão',
     detail: 'Quase 1 em cada 3 adultos nas capitais do país.',
     source: 'Fonte: Ministério da Saúde — Vigitel, 2024',
+    topicKey: 'habitos',
   },
 ]
 
@@ -119,6 +133,8 @@ const VACCINE_COMPARISON = {
 }
 
 export function HealthDataSection() {
+  const [activeTopic, setActiveTopic] = useState<HealthNewsTopicKey | null>(null)
+
   return (
     <section id="dados" className="scroll-mt-20 py-14 md:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -137,40 +153,61 @@ export function HealthDataSection() {
         </Reveal>
 
         <RevealGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {STATS.map((stat) => (
-            <RevealItem key={stat.label} className="h-full">
-              <motion.div
-                whileHover={{ y: -4 }}
-                transition={SPRING}
-                className="group h-full"
-              >
-                <Card className="h-full hover:shadow-[var(--shadow-lift)]">
-                  <CardHeader>
-                    <span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-105">
-                      <stat.icon className="size-5" />
-                    </span>
-                  </CardHeader>
-                  <CardContent className="flex flex-col gap-2">
-                    <p className="text-3xl font-bold tabular-nums tracking-tight sm:text-4xl">
-                      {stat.kind === 'count' ? (
-                        <CountUp value={stat.value} suffix={stat.suffix ?? ''} />
-                      ) : (
-                        stat.display
-                      )}
-                    </p>
-                    <p className="font-medium leading-snug">{stat.label}</p>
-                    <p className="text-sm leading-relaxed text-muted-foreground">
-                      {stat.detail}
-                    </p>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {stat.source}
-                    </p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            </RevealItem>
-          ))}
+          {STATS.map((stat) => {
+            const topicTitle = HEALTH_NEWS[stat.topicKey].title
+            return (
+              <RevealItem key={stat.label} className="h-full">
+                <motion.div
+                  whileHover={{ y: -4 }}
+                  transition={SPRING}
+                  className="group h-full"
+                >
+                  <Card
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Ver notícias sobre ${topicTitle}`}
+                    onClick={() => setActiveTopic(stat.topicKey)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        setActiveTopic(stat.topicKey)
+                      }
+                    }}
+                    className="h-full cursor-pointer hover:shadow-[var(--shadow-lift)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                  >
+                    <CardHeader className="flex-row items-start justify-between">
+                      <span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-105">
+                        <stat.icon className="size-5" />
+                      </span>
+                      <span className="flex items-center gap-1 text-xs font-medium text-primary opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                        <Newspaper className="size-3.5" />
+                        ver notícias
+                      </span>
+                    </CardHeader>
+                    <CardContent className="flex flex-col gap-2">
+                      <p className="text-3xl font-bold tabular-nums tracking-tight sm:text-4xl">
+                        {stat.kind === 'count' ? (
+                          <CountUp value={stat.value} suffix={stat.suffix ?? ''} />
+                        ) : (
+                          stat.display
+                        )}
+                      </p>
+                      <p className="font-medium leading-snug">{stat.label}</p>
+                      <p className="text-sm leading-relaxed text-muted-foreground">
+                        {stat.detail}
+                      </p>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {stat.source}
+                      </p>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              </RevealItem>
+            )
+          })}
         </RevealGroup>
+
+        <NewsDialog topicKey={activeTopic} onClose={() => setActiveTopic(null)} />
 
         <Reveal className="mt-12 rounded-3xl border border-border bg-secondary/30 p-6 sm:p-8">
           <div className="mb-6 flex items-center gap-2">

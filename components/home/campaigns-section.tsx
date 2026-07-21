@@ -1,14 +1,26 @@
 'use client'
 
-import { Syringe, Sun, Bug, HeartHandshake, Ribbon, ArrowUpRight } from 'lucide-react'
+import { useState } from 'react'
+import { Syringe, Sun, Bug, HeartHandshake, Ribbon, ArrowUpRight, Newspaper } from 'lucide-react'
 import { motion } from 'motion/react'
 import { Card, CardContent, CardFooter } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Reveal, RevealGroup, RevealItem } from '@/components/motion/reveal'
 import { SPRING } from '@/lib/motion'
+import { NewsDialog } from '@/components/home/news-dialog'
+import type { HealthNewsTopicKey } from '@/lib/health-news'
 
-const CAMPAIGNS = [
+const CAMPAIGNS: Array<{
+  icon: typeof Syringe
+  tag: string
+  status: string
+  title: string
+  text: string
+  href: string
+  topicKey: HealthNewsTopicKey
+  stat: { value: string; label: string; source: string }
+}> = [
   {
     icon: Syringe,
     tag: 'Vacinação',
@@ -16,6 +28,7 @@ const CAMPAIGNS = [
     title: 'Campanha contra a gripe (Influenza)',
     text: 'A campanha nacional de vacinação contra a gripe acontece todo ano e protege idosos, crianças, gestantes e profissionais de saúde. A dose é gratuita nas UBSs.',
     href: 'https://www.gov.br/saude/pt-br/vacinacao',
+    topicKey: 'vacinacao',
     stat: {
       value: '50,1%',
       label: 'de cobertura vacinal em idosos contra a gripe em 2024 (meta é 90%)',
@@ -29,6 +42,7 @@ const CAMPAIGNS = [
     title: 'Combate à dengue, zika e chikungunya',
     text: 'O Aedes aegypti se reproduz em água parada. Cerca de 75% dos criadouros estão dentro das casas: 10 minutos por semana eliminam a maioria deles.',
     href: 'https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dengue',
+    topicKey: 'dengue',
     stat: {
       value: '75%',
       label: 'dos focos do Aedes aegypti são encontrados dentro das residências',
@@ -42,6 +56,7 @@ const CAMPAIGNS = [
     title: 'Outubro Rosa e Novembro Azul',
     text: 'O câncer de mama é o mais comum entre mulheres no Brasil; detectado cedo, as chances de cura podem chegar a 95%. Mamografia pelo SUS a partir dos 50 anos.',
     href: 'https://www.gov.br/inca/pt-br',
+    topicKey: 'cancer',
     stat: {
       value: '95%',
       label: 'de chance de cura quando o câncer de mama é diagnosticado precocemente',
@@ -55,6 +70,7 @@ const CAMPAIGNS = [
     title: 'Setembro Amarelo',
     text: 'Falar salva vidas. O CVV oferece apoio emocional gratuito e sigiloso 24h pelo 188, por chat e e-mail.',
     href: 'https://cvv.org.br',
+    topicKey: 'mental',
     stat: {
       value: '2 milhões',
       label: 'de atendimentos do CVV por ano, pelo telefone 188, chat e e-mail',
@@ -68,6 +84,7 @@ const CAMPAIGNS = [
     title: 'Proteção solar',
     text: 'O câncer de pele é o mais frequente no país (cerca de 31% dos casos de câncer). Protetor FPS 30+ e sombra entre 10h e 16h.',
     href: 'https://www.sbd.org.br',
+    topicKey: 'cancer',
     stat: {
       value: '31,3%',
       label: 'de todos os casos de câncer no Brasil são de pele (o tipo mais frequente)',
@@ -77,6 +94,8 @@ const CAMPAIGNS = [
 ]
 
 export function CampaignsSection() {
+  const [activeTopic, setActiveTopic] = useState<HealthNewsTopicKey | null>(null)
+
   return (
     <section id="prevencao" className="scroll-mt-20 bg-secondary/30 py-14 md:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -127,7 +146,7 @@ export function CampaignsSection() {
                       </p>
                     </div>
                   </CardContent>
-                  <CardFooter>
+                  <CardFooter className="justify-between gap-2">
                     <Button
                       variant="ghost"
                       size="sm"
@@ -140,6 +159,15 @@ export function CampaignsSection() {
                       Saiba mais
                       <ArrowUpRight className="size-4 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                     </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      aria-label={`Ver notícias sobre ${c.title}`}
+                      onClick={() => setActiveTopic(c.topicKey)}
+                    >
+                      <Newspaper className="size-4" />
+                      Notícias
+                    </Button>
                   </CardFooter>
                 </Card>
               </motion.div>
@@ -147,6 +175,8 @@ export function CampaignsSection() {
           ))}
         </RevealGroup>
       </div>
+
+      <NewsDialog topicKey={activeTopic} onClose={() => setActiveTopic(null)} />
     </section>
   )
 }
