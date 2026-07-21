@@ -18,6 +18,12 @@ export type HealthNewsTopicKey =
   | 'mental'
   | 'cancer'
   | 'habitos'
+  | 'ubs'
+  | 'esf'
+  | 'samu'
+  | 'cancer-mama'
+  | 'ansiedade'
+  | 'hipertensao'
 
 /**
  * Notícias curadas manualmente (julho de 2026). Única fonte de dados
@@ -250,6 +256,186 @@ export const HEALTH_NEWS: Record<HealthNewsTopicKey, HealthNewsTopic> = {
         source_name: 'Ministério da Saúde (via Prefeitos & Governantes)',
         date: '24/02/2026',
         url: 'https://prefeitosegovernantes.com.br/academia-da-saude-ministerio-da-saude-amplia-custeio-do-programa-em-ate-233-e-inclui-novas-categorias-profissionais/',
+      },
+    ],
+  },
+  ubs: {
+    title: 'Unidades Básicas de Saúde',
+    news: [
+      {
+        title:
+          'Novo PAC Saúde destina R$ 6 bilhões para construir mais UBSs, CAPS, policlínicas e expandir frota do SAMU',
+        summary:
+          'O presidente Lula e o ministro da Saúde Alexandre Padilha anunciaram em Juazeiro (BA) um aporte de R$ 6 bilhões do Novo PAC para fortalecer o SUS, prevendo a construção de 800 novas Unidades Básicas de Saúde e o equipamento de outras 10 mil UBS em todo o país. O pacote também inclui 46 policlínicas, 130 CAPS, 1.533 ambulâncias do SAMU e 7 mil salas de teleconsulta, alcançando 95% dos municípios brasileiros (5.290 cidades).',
+        source_name: 'Minuto MT (replicando anúncio oficial do Ministério da Saúde)',
+        date: '17/07/2025',
+        url: 'https://minutomt.com.br/saude/novo-pac-saude-destina-r-6-bilhoes-para-construir-mais-ubss-caps-policlinicas-e-expandir-frota-do-samu/',
+      },
+      {
+        title:
+          'MG recebe aporte de R$ 139 milhões do governo federal e terá 64 novas unidades de saúde',
+        summary:
+          'Minas Gerais foi contemplado com R$ 139,3 milhões em recursos federais do Novo PAC Saúde para a construção de 64 novas unidades, sendo 59 Unidades Básicas de Saúde e 5 Centros de Atenção Psicossocial, distribuídas em 64 municípios mineiros. A liberação integra um repasse nacional de R$ 1,2 bilhão para 541 unidades em 468 municípios de 26 estados, considerado o maior montante do programa transferido de uma só vez, com ordens de serviço emitidas em cerimônia em João Monlevade (MG).',
+        source_name: 'O Tempo',
+        date: '23/04/2026',
+        url: 'https://www.otempo.com.br/cidades/2026/4/23/mg-recebe-aporte-de-r-139-milhoes-do-governo-federal-e-tera-64-novas-unidades-de-saude',
+      },
+      {
+        title: 'Governo Federal libera R$ 31 milhões para a construção de 10 UBS em SC',
+        summary:
+          'O governo federal liberou R$ 31,3 milhões para a construção de 10 Unidades Básicas de Saúde e um Centro de Atenção Psicossocial em Santa Catarina, parte da mesma leva nacional de R$ 1,2 bilhão do Novo PAC Saúde destinada a 541 unidades em 26 estados. O ministro Alexandre Padilha destacou que o governo está levando UBS a regiões historicamente carentes de infraestrutura de saúde, com o caso de Sombrio recebendo uma unidade orçada em mais de R$ 2 milhões.',
+        source_name: 'TN Sul',
+        date: '25/04/2026',
+        url: 'https://tnsul.com/2026/04/25/governo-federal-libera-r-31-milhoes-para-a-construcao-de-10-ubs-em-sc/',
+      },
+    ],
+  },
+  esf: {
+    title: 'Estratégia Saúde da Família',
+    news: [
+      {
+        title: 'Edital abre 1.136 vagas para provimento de médicos especialistas em 309 cidades',
+        summary:
+          'O Ministério da Saúde publicou o edital do 3º ciclo do Mais Médicos Especialistas, com 1.136 vagas imediatas em 24 cursos de aprimoramento, distribuídas em 309 municípios de todas as regiões do país. Quase metade das oportunidades é destinada ao interior, e o programa oferece bolsas de até R$ 20 mil para reforçar a atenção especializada no SUS.',
+        source_name: 'Agência Gov (EBC)',
+        date: '13/07/2026',
+        url: 'https://agenciagov.ebc.com.br/noticias/202607/edital-abre-115-vagas-para-provimento-de-medicos-especialistas-em-minas-gerais',
+      },
+      {
+        title: 'Ministério da Saúde prevê formar mais de 370 mil agentes de saúde até 2026',
+        summary:
+          "A reportagem detalha o programa 'Mais Saúde com Agente', parceria do Ministério da Saúde com Conasems e UFRGS para qualificar Agentes Comunitários de Saúde (ACS) e Agentes de Combate às Endemias (ACE) que atuam nas equipes da Estratégia Saúde da Família. A meta é capacitar mais de 370 mil profissionais até 2026, ampliando a formação técnica dessa força de trabalho essencial da atenção primária.",
+        source_name: 'Ministério da Saúde (gov.br)',
+        date: 'julho de 2024',
+        url: 'https://www.gov.br/saude/pt-br/assuntos/noticias/2024/julho/ministerio-da-saude-preve-formar-mais-de-370-mil-agentes-de-saude-ate-2026',
+      },
+      {
+        title: 'Linha do tempo: 30 anos da Estratégia Saúde da Família',
+        summary:
+          'A revista Radis (Fiocruz) traça a trajetória de três décadas da Estratégia Saúde da Família, desde sua criação em 1994 com 328 equipes até o cenário de 2024, quando o país atingiu 52 mil equipes de Saúde da Família. A reportagem revisita marcos como a Política Nacional de Atenção Básica e o Programa Mais Médicos, e aponta a meta de ampliar a cobertura populacional de 70% para 80% do território brasileiro.',
+        source_name: 'Radis - Comunicação e Saúde (Fiocruz)',
+        date: '01/12/2024',
+        url: 'https://radis.ensp.fiocruz.br/reportagem/saude-da-familia/linha-do-tempo-30-anos-da-estrategia-saude-da-familia/',
+      },
+    ],
+  },
+  samu: {
+    title: 'SAMU 192',
+    news: [
+      {
+        title: 'Ministério inaugura em Dourados primeira unidade do Samu indígena',
+        summary:
+          'No dia 9 de agosto de 2025, Dia Internacional dos Povos Indígenas, o Ministério da Saúde inaugurou em Dourados (MS) a primeira base do SAMU 192 dedicada exclusivamente ao atendimento da população indígena, dentro da Terra Indígena Jaguapiru. O projeto-piloto conta com 14 profissionais (7 deles indígenas bilíngues em português e guarani), atende cerca de 25 mil pessoas, custa R$ 341 mil por ano e já reduziu pela metade o tempo médio de espera por atendimento, integrando o esforço federal de universalizar o SAMU 192 até o fim de 2026.',
+        source_name: 'Jornal de Brasília',
+        date: '09/08/2025',
+        url: 'https://jornaldebrasilia.com.br/noticias/saude/ministerio-inaugura-em-dourados-primeira-unidade-do-samu-indigena/',
+      },
+      {
+        title: 'Lula entrega 789 novas ambulâncias para a frota do Samu',
+        summary:
+          'Em 14 de março de 2025, o presidente Lula participou da entrega de 789 novas ambulâncias do SAMU 192, com investimento de R$ 243,5 milhões, beneficiando 559 municípios em 21 estados. Do total, 703 unidades renovam a frota em 501 cidades e 86 Unidades de Suporte Avançado ampliam o serviço em 72 cidades, elevando a cobertura populacional do SAMU para 89,40%. O governo prevê entregar mais 2,3 mil ambulâncias até o fim de 2026, com a meta de universalizar o acesso ao serviço no país.',
+        source_name: 'Notícias ao Minuto Brasil',
+        date: '14/03/2025',
+        url: 'https://www.noticiasaominuto.com.br/brasil/2267535/lula-entrega-789-novas-ambulancias-para-a-frota-do-samu',
+      },
+      {
+        title:
+          'Ministro da Saúde inaugura SAMU 192 em Uberlândia e anuncia investimentos para a região',
+        summary:
+          'Em 28 de maio de 2026, o ministro da Saúde Alexandre Padilha inaugurou o SAMU 192 em Uberlândia (MG), até então a única cidade brasileira com mais de 200 mil habitantes sem o serviço. Foram entregues 11 ambulâncias com investimento de R$ 4 milhões, mais R$ 5 milhões anuais para custeio, garantindo cobertura a 1,3 milhão de pessoas em 27 municípios do Triângulo Norte mineiro. O evento também incluiu R$ 16,5 milhões em entregas adicionais do Novo PAC Saúde para a região.',
+        source_name: 'PDNews (Política Distrital)',
+        date: '28/05/2026',
+        url: 'https://www.politicadistrital.com.br/ministro-da-saude-inaugura-samu-192-em-uberlandia-e-anuncia-investimentos-para-a-regiao/',
+      },
+    ],
+  },
+  'cancer-mama': {
+    title: 'Câncer de mama',
+    news: [
+      {
+        title: 'Lei garante mamografia pelo SUS a mulheres a partir de 40 anos',
+        summary:
+          'Sancionada em dezembro de 2025, a Lei 15.284 amplia o direito à mamografia pelo SUS, que antes cobria oficialmente a faixa de 50 a 69 anos, agora estendendo o acesso a partir dos 40 anos. A medida, originada de projeto do senador Plínio Valério e relatada por Damares Alves, se justifica porque cerca de 40% das brasileiras diagnosticadas com câncer de mama têm menos de 50 anos. A Câmara retirou a exigência de periodicidade anual, deixando o intervalo dos exames sob diretrizes do Ministério da Saúde.',
+        source_name: 'Senado Notícias',
+        date: '19/12/2025',
+        url: 'https://www12.senado.leg.br/noticias/materias/2025/12/19/lei-garante-mamografia-pelo-sus-a-mulheres-a-partir-de-40-anos',
+      },
+      {
+        title:
+          'Carretas de Mamografia iniciam 2026 com ampliação da faixa etária para rastreio do câncer de mama',
+        summary:
+          "O programa paulista 'Mulheres de Peito', que leva carretas de mamografia gratuita a diversas regiões do estado, passou a atender sem necessidade de pedido médico mulheres de 50 a 74 anos (antes o limite sem prescrição era até os 69 anos), bastando RG e cartão do SUS. Em 2025 as carretas realizaram 60.831 exames, um salto de 76% frente aos 34.605 exames de 2024, reforçando o avanço da detecção precoce do câncer de mama. Pacientes de 35 a 49 anos e acima de 74 anos continuam precisando de solicitação médica.",
+        source_name: 'Instituto Oncoguia',
+        date: '08/01/2026',
+        url: 'https://www.oncoguia.org.br/conteudo/carretas-de-mamografia-iniciam-2026-com-ampliacao-da-faixa-etaria-para-rastreio-do-cancer-de-mama/18028/7/',
+      },
+      {
+        title: 'Posicionamento do INCA sobre faixa etária para rastreamento do câncer de mama',
+        summary:
+          'Em nota técnica, o Instituto Nacional de Câncer (INCA) reafirma sua recomendação de rastreamento mamográfico para mulheres de 50 a 69 anos, a cada dois anos, com base em revisão de 16 metanálises e oito ensaios clínicos randomizados que não mostraram benefício consistente do exame fora dessa faixa etária. O posicionamento evidencia o debate técnico-científico no Brasil sobre até onde ampliar o rastreamento populacional, à medida que novas políticas públicas passam a garantir acesso à mamografia também para mulheres a partir dos 40 anos.',
+        source_name: 'INCA - Instituto Nacional de Câncer',
+        date: '27/01/2025',
+        url: 'https://www.inca.gov.br/publicacoes/notas-tecnicas/posicionamento-do-inca-sobre-faixa-etaria-para-rastreamento-do-cancer-de',
+      },
+    ],
+  },
+  ansiedade: {
+    title: 'Ansiedade e depressão',
+    news: [
+      {
+        title: 'Ministério da Saúde inicia pesquisa inédita sobre saúde mental no Brasil',
+        summary:
+          'O Ministério da Saúde deu início, em março de 2026, à primeira Pesquisa Nacional de Saúde Mental do país voltada à população adulta, após uma fase piloto em oito municípios. O levantamento vai investigar especificamente a ocorrência de depressão e ansiedade, como as pessoas acessam os serviços de saúde e como esses transtornos impactam o cotidiano, com entrevistas presenciais em domicílios selecionados aleatoriamente em todas as regiões do país. Os dados devem subsidiar melhorias nas políticas públicas de saúde mental do SUS.',
+        source_name: 'Oeste Mais (com base em nota do Ministério da Saúde)',
+        date: '23/03/2026',
+        url: 'https://www.oestemais.com/saude/2026/03/23/ministerio-da-saude-inicia-pesquisa-inedita-sobre-saude-mental-no-brasil/',
+      },
+      {
+        title:
+          'SUS adota nova escala que pode transformar triagem para atendimento em saúde mental',
+        summary:
+          'Pesquisadores do Hospital Israelita Einstein, no âmbito do Proadi-SUS, desenvolveram a Escala Brasileira de Avaliação das Necessidades de Cuidado em Saúde Mental (CuidaSM), um questionário de 17 itens que ajuda a atenção primária a identificar, entre os milhões de brasileiros que sofrem de ansiedade e depressão, quem precisa de atendimento especializado. A ferramenta classifica os pacientes em necessidade leve (47%), moderada (36%, acompanhamento na UBS) ou grave (17%, encaminhamento ao CAPS), buscando organizar o fluxo de cuidado e reduzir a sobrecarga dos serviços especializados, com expansão prevista para mais estados até 2026.',
+        source_name: 'IdeiaSUS Fiocruz / ES Hoje',
+        date: '24/11/2025',
+        url: 'https://eshoje.com.br/saude/2025/11/nova-escala-ajuda-a-triagem-e-a-estruturar-atendimento-a-saude-mental-no-sus/',
+      },
+      {
+        title: 'Brasil: Afastamentos por problemas de saúde mental aumentam 134%',
+        summary:
+          'Levantamento da Série SmartLab de Trabalho Decente 2025, do Ministério Público do Trabalho e da OIT, com base em dados do INSS e do SINAN/SUS, mostra que os afastamentos por incapacidade temporária ligados à saúde mental saltaram de 201 mil casos em 2022 para 472 mil em 2024, alta de 134%. Entre os diagnósticos mais frequentes nos afastamentos estão episódios depressivos (25,6%), ansiedade (20,9%) e depressão recorrente (12,0%), evidenciando o peso crescente desses transtornos sobre a força de trabalho brasileira.',
+        source_name: 'ONU Brasil (Nações Unidas no Brasil)',
+        date: '17/04/2025',
+        url: 'https://brasil.un.org/pt-br/292926-brasil-afastamentos-por-problemas-de-sa%C3%BAde-mental-aumentam-134',
+      },
+    ],
+  },
+  hipertensao: {
+    title: 'Hipertensão e doenças crônicas',
+    news: [
+      {
+        title:
+          'Diabetes cresce 135% no Brasil em 18 anos, hipertensão e obesidade também avançam',
+        summary:
+          'Dados do Vigitel 2025, divulgados pelo Ministério da Saúde em janeiro de 2026, mostram que a prevalência de hipertensão arterial entre adultos brasileiros cresceu 31% entre 2006 e 2024. Em resposta, o ministro Alexandre Padilha lançou a estratégia Viva Mais Brasil, com R$ 340 milhões destinados a políticas de atividade física e revitalização do programa Academia da Saúde.',
+        source_name: 'CNN Brasil',
+        date: '28/01/2026',
+        url: 'https://www.cnnbrasil.com.br/saude/obesidade-cresce-118-no-brasil-segundo-ministerio-da-saude/',
+      },
+      {
+        title: 'Prevenção da hipertensão exige vigilância e mudanças de hábitos',
+        summary:
+          'Publicada no Dia Nacional de Prevenção e Combate à Hipertensão Arterial (26 de abril de 2026), a matéria destaca que a doença cresceu 31% no Brasil entre 2006 e 2024, segundo o Ministério da Saúde. O cardiologista Rui Póvoa orienta aferição regular da pressão, redução de sal e álcool, atividade física e sono adequado como medidas de prevenção e controle.',
+        source_name: 'Agência Brasil (Radioagência Nacional)',
+        date: '26/04/2026',
+        url: 'https://agenciabrasil.ebc.com.br/radioagencia-nacional/saude/audio/2026-04/prevencao-da-hipertensao-exige-vigilancia-e-mudancas-de-habitos',
+      },
+      {
+        title: 'IBGE inicia coleta da Pesquisa Nacional de Saúde 2026',
+        summary:
+          'O IBGE, em parceria com o Ministério da Saúde, começou em julho de 2026 a coleta da terceira edição da Pesquisa Nacional de Saúde (PNS), que vai visitar cerca de 140 mil domicílios até novembro. A pesquisa afere pressão arterial, peso e altura, além de investigar diagnósticos de hipertensão, diabetes e colesterol alto para monitorar doenças crônicas e orientar políticas do SUS.',
+        source_name: 'Agência Brasil',
+        date: '12/07/2026',
+        url: 'https://agenciabrasil.ebc.com.br/saude/noticia/2026-07/ibge-inicia-coleta-da-pesquisa-nacional-de-saude-2026',
       },
     ],
   },

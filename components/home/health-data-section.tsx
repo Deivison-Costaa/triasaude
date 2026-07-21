@@ -53,7 +53,7 @@ const STATS: StatTile[] = [
     label: 'Unidades Básicas de Saúde em funcionamento',
     detail: 'Presentes em 5.565 municípios brasileiros.',
     source: 'Fonte: Ministério da Saúde / FAPESP, 2025',
-    topicKey: 'sus',
+    topicKey: 'ubs',
   },
   {
     icon: Users,
@@ -63,7 +63,7 @@ const STATS: StatTile[] = [
     label: 'de cobertura da Estratégia Saúde da Família',
     detail: 'Mais de 52 mil equipes atuando em 5,5 mil municípios.',
     source: 'Fonte: Ministério da Saúde / Fiocruz Radis, 2024',
-    topicKey: 'sus',
+    topicKey: 'esf',
   },
   {
     icon: Siren,
@@ -73,7 +73,7 @@ const STATS: StatTile[] = [
     label: 'da população já é coberta pelo SAMU 192',
     detail: 'Mais de 190 milhões de pessoas em 4.206 municípios.',
     source: 'Fonte: Ministério da Saúde, 2024/2025',
-    topicKey: 'sus',
+    topicKey: 'samu',
   },
   {
     icon: Microscope,
@@ -93,7 +93,7 @@ const STATS: StatTile[] = [
     label: 'de chance de cura no câncer de mama',
     detail: 'Quando o diagnóstico é feito precocemente.',
     source: 'Fonte: FEMAMA / Febrasgo, 2024',
-    topicKey: 'cancer',
+    topicKey: 'cancer-mama',
   },
   {
     icon: Bug,
@@ -112,7 +112,7 @@ const STATS: StatTile[] = [
     label: 'da população relata sofrer de ansiedade',
     detail: 'E 12,7% convive com depressão, segundo o mesmo estudo.',
     source: 'Fonte: Covitel (Vital Strategies/UFPel), 2023',
-    topicKey: 'mental',
+    topicKey: 'ansiedade',
   },
   {
     icon: Activity,
@@ -122,7 +122,7 @@ const STATS: StatTile[] = [
     label: 'dos adultos brasileiros têm hipertensão',
     detail: 'Quase 1 em cada 3 adultos nas capitais do país.',
     source: 'Fonte: Ministério da Saúde — Vigitel, 2024',
-    topicKey: 'habitos',
+    topicKey: 'hipertensao',
   },
 ]
 
