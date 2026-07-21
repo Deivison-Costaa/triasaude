@@ -1,5 +1,6 @@
 'use client'
 
+import type { ReactNode } from 'react'
 import {
   Droplet,
   Moon,
@@ -17,7 +18,14 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Reveal, RevealGroup, RevealItem } from '@/components/motion/reveal'
 import { SPRING } from '@/lib/motion'
 
-const TIPS = [
+interface InfoCard {
+  icon: typeof Droplet
+  title: string
+  text: ReactNode
+  source?: string
+}
+
+const TIPS: InfoCard[] = [
   {
     icon: Droplet,
     title: 'Hidratação',
@@ -31,7 +39,17 @@ const TIPS = [
   {
     icon: Activity,
     title: 'Movimento diário',
-    text: '150 minutos de atividade moderada por semana reduzem riscos cardiovasculares.',
+    text: (
+      <>
+        A OMS recomenda de{' '}
+        <span className="tabular-nums">150</span> a{' '}
+        <span className="tabular-nums">300</span> minutos de atividade moderada
+        por semana. No Brasil, apenas{' '}
+        <span className="tabular-nums">42,3%</span> dos adultos alcançam essa
+        meta.
+      </>
+    ),
+    source: 'Fonte: OPAS/OMS, 2020; Vigitel/Ministério da Saúde, 2024',
   },
   {
     icon: Apple,
@@ -40,7 +58,7 @@ const TIPS = [
   },
 ]
 
-const FACTS = [
+const FACTS: InfoCard[] = [
   {
     icon: Brain,
     title: 'Seu cérebro nunca desliga',
@@ -120,8 +138,11 @@ export function InfoSection() {
                     </span>
                     <CardTitle className="pt-2 text-lg">{tip.title}</CardTitle>
                   </CardHeader>
-                  <CardContent className="text-sm leading-relaxed text-muted-foreground">
-                    {tip.text}
+                  <CardContent className="flex flex-col gap-2 text-sm leading-relaxed text-muted-foreground">
+                    <p>{tip.text}</p>
+                    {tip.source ? (
+                      <p className="text-xs text-muted-foreground">{tip.source}</p>
+                    ) : null}
                   </CardContent>
                 </Card>
               </motion.div>
@@ -149,6 +170,9 @@ export function InfoSection() {
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     {fact.text}
                   </p>
+                  {fact.source ? (
+                    <p className="text-xs text-muted-foreground">{fact.source}</p>
+                  ) : null}
                 </motion.div>
               </RevealItem>
             ))}

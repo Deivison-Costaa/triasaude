@@ -16,6 +16,11 @@ const CAMPAIGNS = [
     title: 'Campanha contra a gripe (Influenza)',
     text: 'A campanha nacional de vacinação contra a gripe acontece todo ano e protege idosos, crianças, gestantes e profissionais de saúde. A dose é gratuita nas UBSs.',
     href: 'https://www.gov.br/saude/pt-br/vacinacao',
+    stat: {
+      value: '50,1%',
+      label: 'de cobertura vacinal em idosos contra a gripe em 2024 (meta é 90%)',
+      source: 'Ministério da Saúde (SIVEP-Gripe), 2024',
+    },
   },
   {
     icon: Bug,
@@ -24,14 +29,24 @@ const CAMPAIGNS = [
     title: 'Combate à dengue, zika e chikungunya',
     text: 'O Aedes aegypti se reproduz em água parada. Cerca de 75% dos criadouros estão dentro das casas: 10 minutos por semana eliminam a maioria deles.',
     href: 'https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dengue',
+    stat: {
+      value: '75%',
+      label: 'dos focos do Aedes aegypti são encontrados dentro das residências',
+      source: 'SES-SP, 2026',
+    },
   },
   {
     icon: Ribbon,
     tag: 'Prevenção',
     status: 'Anual',
     title: 'Outubro Rosa e Novembro Azul',
-    text: 'O câncer de mama é o mais comum entre mulheres no Brasil; detectado cedo, as chances de cura passam de 90%. Mamografia pelo SUS a partir dos 50 anos.',
+    text: 'O câncer de mama é o mais comum entre mulheres no Brasil; detectado cedo, as chances de cura podem chegar a 95%. Mamografia pelo SUS a partir dos 50 anos.',
     href: 'https://www.gov.br/inca/pt-br',
+    stat: {
+      value: '95%',
+      label: 'de chance de cura quando o câncer de mama é diagnosticado precocemente',
+      source: 'FEMAMA, via Febrasgo, 2024',
+    },
   },
   {
     icon: HeartHandshake,
@@ -40,14 +55,24 @@ const CAMPAIGNS = [
     title: 'Setembro Amarelo',
     text: 'Falar salva vidas. O CVV oferece apoio emocional gratuito e sigiloso 24h pelo 188, por chat e e-mail.',
     href: 'https://cvv.org.br',
+    stat: {
+      value: '2 milhões',
+      label: 'de atendimentos do CVV por ano, pelo telefone 188, chat e e-mail',
+      source: 'CVV, 2025',
+    },
   },
   {
     icon: Sun,
     tag: 'Pele',
     status: 'Verão',
     title: 'Proteção solar',
-    text: 'O câncer de pele é o mais frequente no país (cerca de 30% dos casos de câncer). Protetor FPS 30+ e sombra entre 10h e 16h.',
+    text: 'O câncer de pele é o mais frequente no país (cerca de 31% dos casos de câncer). Protetor FPS 30+ e sombra entre 10h e 16h.',
     href: 'https://www.sbd.org.br',
+    stat: {
+      value: '31,3%',
+      label: 'de todos os casos de câncer no Brasil são de pele (o tipo mais frequente)',
+      source: 'INCA, 2023-2025',
+    },
   },
 ]
 
@@ -90,6 +115,17 @@ export function CampaignsSection() {
                     <p className="text-sm leading-relaxed text-muted-foreground">
                       {c.text}
                     </p>
+                    <div className="mt-auto rounded-xl border border-border/60 bg-secondary/40 px-3 py-2.5">
+                      <p className="leading-snug">
+                        <span className="text-lg font-semibold tabular-nums text-foreground">
+                          {c.stat.value}
+                        </span>{' '}
+                        <span className="text-sm text-muted-foreground">{c.stat.label}</span>
+                      </p>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        Fonte: {c.stat.source}
+                      </p>
+                    </div>
                   </CardContent>
                   <CardFooter>
                     <Button

@@ -1,6 +1,7 @@
 import { TopBar } from '@/components/top-bar'
 import { Hero } from '@/components/home/hero'
 import { InfoSection } from '@/components/home/info-section'
+import { HealthDataSection } from '@/components/home/health-data-section'
 import { CampaignsSection } from '@/components/home/campaigns-section'
 import { HealthMap } from '@/components/home/health-map'
 import { FooterCta } from '@/components/home/footer-cta'
@@ -12,6 +13,7 @@ export default function HomePage() {
       <main className="flex-1">
         <Hero />
         <InfoSection />
+        <HealthDataSection />
         <CampaignsSection />
         <HealthMap />
         <FooterCta />
