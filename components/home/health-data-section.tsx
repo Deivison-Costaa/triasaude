@@ -13,6 +13,8 @@ import {
   Activity,
   Syringe,
   Newspaper,
+  Ambulance,
+  MapPin,
 } from 'lucide-react'
 import { motion } from 'motion/react'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
@@ -126,6 +128,52 @@ const STATS: StatTile[] = [
   },
 ]
 
+const JP_STATS: StatTile[] = [
+  {
+    icon: Bug,
+    kind: 'count',
+    value: 7339,
+    label: 'casos prováveis de dengue na Paraíba em 2025',
+    detail:
+      'Queda de 47,65% frente a 2024, com 9 óbitos confirmados no estado (5 em João Pessoa).',
+    source: 'Fonte: PB Agora, citando boletim da SES-PB, 2025',
+    topicKey: 'dengue',
+  },
+  {
+    icon: Users,
+    kind: 'static',
+    value: 94.31,
+    display: '94,31%',
+    label: 'de cobertura da Estratégia Saúde da Família em João Pessoa',
+    detail:
+      '93 prédios de USF e 203 equipes, com cerca de 23 mil atendimentos por mês na capital.',
+    source: 'Fonte: Prefeitura Municipal de João Pessoa, 2024',
+    topicKey: 'esf',
+  },
+  {
+    icon: Siren,
+    kind: 'static',
+    value: 256590,
+    display: '256,6 mil',
+    label: 'chamados atendidos pelo SAMU 192 de João Pessoa em 2024',
+    detail:
+      'Frota de 22 viaturas cobrindo a capital e mais de 60 municípios paraibanos.',
+    source: 'Fonte: Prefeitura Municipal de João Pessoa (SAMU-JP), 2025',
+    topicKey: 'samu',
+  },
+  {
+    icon: Ambulance,
+    kind: 'static',
+    value: 27,
+    display: '27',
+    label: 'atendimentos por dia por acidentes de moto no Hospital de Trauma de JP',
+    detail:
+      '9.787 atendimentos em 2025, número praticamente estável frente aos 9.786 de 2024.',
+    source: 'Fonte: Frances News, citando o Hospital de Trauma de João Pessoa, 2025',
+    topicKey: 'samu',
+  },
+]
+
 const VACCINE_COMPARISON = {
   before: { yearLabel: '2024', value: 255, display: '255 mil' },
   after: { yearLabel: '2025', value: 50, display: '50 mil' },
@@ -194,6 +242,72 @@ export function HealthDataSection() {
                       </p>
                       <p className="font-medium leading-snug">{stat.label}</p>
                       <p className="text-sm leading-relaxed text-muted-foreground">
+                        {stat.detail}
+                      </p>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {stat.source}
+                      </p>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              </RevealItem>
+            )
+          })}
+        </RevealGroup>
+
+        <Reveal className="mb-6 mt-12 flex flex-col gap-2">
+          <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-primary">
+            <MapPin className="size-3.5" />
+            De olho em João Pessoa
+          </span>
+          <p className="max-w-2xl text-pretty text-sm leading-relaxed text-muted-foreground">
+            Recorte local, direto da Paraíba: dengue, atenção básica e urgência
+            na capital.
+          </p>
+        </Reveal>
+
+        <RevealGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {JP_STATS.map((stat) => {
+            const topicTitle = HEALTH_NEWS[stat.topicKey].title
+            return (
+              <RevealItem key={stat.label} className="h-full">
+                <motion.div
+                  whileHover={{ y: -4 }}
+                  transition={SPRING}
+                  className="group h-full"
+                >
+                  <Card
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Ver notícias sobre ${topicTitle}`}
+                    onClick={() => setActiveTopic(stat.topicKey)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        setActiveTopic(stat.topicKey)
+                      }
+                    }}
+                    className="h-full cursor-pointer hover:shadow-[var(--shadow-lift)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                  >
+                    <CardHeader className="flex-row items-start justify-between">
+                      <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-105">
+                        <stat.icon className="size-4.5" />
+                      </span>
+                      <span className="flex items-center gap-1 text-xs font-medium text-primary opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                        <Newspaper className="size-3.5" />
+                        ver notícias
+                      </span>
+                    </CardHeader>
+                    <CardContent className="flex flex-col gap-2">
+                      <p className="text-glow-number text-2xl font-bold tabular-nums tracking-tight sm:text-3xl">
+                        {stat.kind === 'count' ? (
+                          <CountUp value={stat.value} suffix={stat.suffix ?? ''} />
+                        ) : (
+                          stat.display
+                        )}
+                      </p>
+                      <p className="text-sm font-medium leading-snug">{stat.label}</p>
+                      <p className="text-xs leading-relaxed text-muted-foreground">
                         {stat.detail}
                       </p>
                       <p className="mt-1 text-xs text-muted-foreground">

@@ -56,7 +56,7 @@ export function HealthMap() {
             Encontre atendimento perto de você
           </h2>
           <p className="max-w-2xl text-pretty text-muted-foreground">
-            Hospitais, unidades de trauma, clínicas e UBS na sua região. Filtre
+            Hospitais, UPAs, policlínicas e USFs de João Pessoa - PB. Filtre
             por tipo de atendimento.
           </p>
         </Reveal>

@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google'
 import { HealthProvider } from '@/lib/health-context'
 import { ThemeProvider } from '@/components/theme-provider'
+import { VLibras } from '@/components/vlibras'
 import './globals.css'
 
 // Corpo/UI: legibilidade máxima em qualquer tamanho.
@@ -58,6 +59,7 @@ export default function RootLayout({
         >
           <HealthProvider>{children}</HealthProvider>
         </ThemeProvider>
+        <VLibras />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

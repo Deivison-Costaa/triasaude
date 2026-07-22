@@ -17,7 +17,7 @@ export default function MapInner({ activeTypes }: MapInnerProps) {
 
   return (
     <MapContainer
-      center={[-23.5615, -46.6559]}
+      center={[-7.13, -34.85]}
       zoom={12}
       scrollWheelZoom={false}
       className="h-full w-full"

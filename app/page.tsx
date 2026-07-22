@@ -4,6 +4,7 @@ import { InfoSection } from '@/components/home/info-section'
 import { HealthDataSection } from '@/components/home/health-data-section'
 import { CampaignsSection } from '@/components/home/campaigns-section'
 import { HealthMap } from '@/components/home/health-map'
+import { AboutSection } from '@/components/home/about-section'
 import { FooterCta } from '@/components/home/footer-cta'
 
 export default function HomePage() {
@@ -16,6 +17,7 @@ export default function HomePage() {
         <HealthDataSection />
         <CampaignsSection />
         <HealthMap />
+        <AboutSection />
         <FooterCta />
       </main>
     </div>
