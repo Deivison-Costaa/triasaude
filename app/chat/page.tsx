@@ -224,7 +224,7 @@ function EmptyState({
         <Stethoscope className="size-7" />
       </span>
       <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-bold tracking-tight">
+        <h1 className="font-serif text-2xl font-bold tracking-tight">
           Vamos entender o que você está sentindo
         </h1>
         <p className="max-w-md text-pretty text-muted-foreground">

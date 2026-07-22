@@ -21,7 +21,7 @@ export function HeroVisual() {
       {/* Painel de fundo: gradiente de marca a 10% + dot grid */}
       <div
         aria-hidden
-        className="absolute inset-0 rounded-3xl bg-linear-135 from-[oklch(0.64_0.12_172)] to-[oklch(0.55_0.12_205)] opacity-10"
+        className="brand-gradient-bg absolute inset-0 rounded-3xl opacity-10 dark:opacity-20"
       />
       <div
         aria-hidden
@@ -33,7 +33,7 @@ export function HeroVisual() {
         initial="hidden"
         animate="visible"
         transition={{ staggerChildren: DUR.micro, delayChildren: 0.3 }}
-        className="absolute inset-6 flex flex-col justify-center gap-3 rounded-2xl border border-white/50 bg-card/70 p-5 shadow-[var(--shadow-soft)] backdrop-blur-xl dark:border-white/10"
+        className="absolute inset-6 flex flex-col justify-center gap-3 rounded-2xl border border-white/50 bg-card/70 p-5 shadow-[var(--shadow-soft)] backdrop-blur-xl dark:border-white/10 dark:bg-card/60 dark:shadow-[var(--glow)]"
       >
         <motion.div
           variants={bubbleVariants}

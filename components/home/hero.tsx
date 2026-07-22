@@ -11,16 +11,18 @@ import { HeroVisual } from '@/components/home/hero-visual'
 export function Hero() {
   return (
     <section className="relative overflow-hidden">
-      {/* Aurora backdrop */}
+      {/* Aurora backdrop — mais intensa e maior no dark (teal + verde) */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div
-          className="absolute -left-20 -top-32 size-[40rem] rounded-full bg-primary/20 blur-3xl dark:opacity-50"
+          className="absolute -left-20 -top-32 size-[40rem] rounded-full bg-primary/20 blur-3xl dark:size-[52rem] dark:bg-primary/30"
           style={{ animation: 'aurora-drift 14s ease-in-out infinite alternate' }}
         />
         <div
-          className="absolute -right-24 top-1/3 size-[40rem] rounded-full bg-[oklch(0.65_0.13_160)]/15 blur-3xl dark:opacity-50"
+          className="absolute -right-24 top-1/3 size-[40rem] rounded-full bg-[oklch(0.65_0.13_160)]/15 blur-3xl dark:size-[52rem] dark:bg-[oklch(0.72_0.16_155)]/25"
           style={{ animation: 'aurora-drift 14s ease-in-out infinite alternate-reverse' }}
         />
+        {/* Grain sutil — só perceptível no dark */}
+        <div className="bg-grain absolute inset-0 text-foreground opacity-0 dark:opacity-[0.04]" />
       </div>
 
       <RevealGroup
@@ -37,7 +39,7 @@ export function Hero() {
           </RevealItem>
 
           <RevealItem>
-            <h1 className="text-balance text-4xl font-bold tracking-[-0.03em] leading-[1.05] sm:text-5xl lg:text-6xl">
+            <h1 className="text-balance font-serif text-4xl font-bold tracking-[-0.03em] leading-[1.05] sm:text-5xl lg:text-6xl">
               Entenda seus sintomas. Descubra{' '}
               <span className="text-gradient">o cuidado certo</span>.
             </h1>
@@ -93,13 +95,10 @@ export function Hero() {
       </RevealGroup>
 
       <div className="relative border-y border-border/60 bg-secondary/40">
-        <div
-          aria-hidden
-          className="absolute inset-x-0 top-0 h-px bg-linear-135 from-[oklch(0.64_0.12_172)] to-[oklch(0.55_0.12_205)]"
-        />
+        <div aria-hidden className="brand-gradient-bg absolute inset-x-0 top-0 h-px" />
         <RevealGroup className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-6 sm:px-6 md:grid-cols-4">
           <RevealItem className="flex flex-col gap-1">
-            <span className="text-2xl font-bold text-primary">
+            <span className="text-glow-number text-2xl font-bold text-primary">
               <CountUp value={120} prefix="+" />
             </span>
             <span className="text-sm text-muted-foreground">
@@ -107,13 +106,13 @@ export function Hero() {
             </span>
           </RevealItem>
           <RevealItem className="flex flex-col gap-1">
-            <span className="text-2xl font-bold text-primary">24/7</span>
+            <span className="text-glow-number text-2xl font-bold text-primary">24/7</span>
             <span className="text-sm text-muted-foreground">
               Atendimento do assistente
             </span>
           </RevealItem>
           <RevealItem className="flex flex-col gap-1">
-            <span className="text-2xl font-bold text-primary">
+            <span className="text-glow-number text-2xl font-bold text-primary">
               <CountUp value={3} />
             </span>
             <span className="text-sm text-muted-foreground">
@@ -121,7 +120,7 @@ export function Hero() {
             </span>
           </RevealItem>
           <RevealItem className="flex flex-col gap-1">
-            <span className="text-2xl font-bold text-primary">
+            <span className="text-glow-number text-2xl font-bold text-primary">
               <CountUp value={100} suffix="%" />
             </span>
             <span className="text-sm text-muted-foreground">
