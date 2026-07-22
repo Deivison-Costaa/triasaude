@@ -16,9 +16,8 @@ import { ChatComposer } from '@/components/chat/chat-composer'
 import { TypingIndicator } from '@/components/chat/typing-indicator'
 import { UrgencyCard } from '@/components/chat/urgency-card'
 import { RevealGroup, RevealItem } from '@/components/motion/reveal'
-import { LoginDialog } from '@/components/login-dialog'
 import { HealthFormDialog } from '@/components/health-form-dialog'
-import { useUser } from '@/lib/user-context'
+import { useHealth } from '@/lib/health-context'
 import type { UrgencyPayload } from '@/lib/triage-engine'
 
 const SUGGESTIONS = [
@@ -53,7 +52,7 @@ function getUrgency(message: ChatUIMessage): UrgencyPayload | undefined {
 }
 
 export default function ChatPage() {
-  const { user, isLoggedIn, hasHealthData, healthData } = useUser()
+  const { healthData } = useHealth()
 
   const healthRef = useRef(healthData)
   healthRef.current = healthData
@@ -70,7 +69,6 @@ export default function ChatPage() {
   const { messages, sendMessage, status, stop, error } = useChat({ transport })
 
   const [input, setInput] = useState('')
-  const [loginOpen, setLoginOpen] = useState(false)
   const [healthOpen, setHealthOpen] = useState(false)
 
   const isStreaming = status === 'submitted' || status === 'streaming'
@@ -80,23 +78,11 @@ export default function ChatPage() {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages, status])
 
-  const initials = user?.name
-    ? user.name
-        .split(' ')
-        .slice(0, 2)
-        .map((p) => p[0]?.toUpperCase())
-        .join('')
-    : 'V'
-
   function trySend(text: string) {
     const value = text.trim()
     if (!value || isStreaming) return
     sendMessage({ text: value })
     setInput('')
-  }
-
-  function handleLoggedIn() {
-    if (!hasHealthData) setHealthOpen(true)
   }
 
   return (
@@ -124,20 +110,14 @@ export default function ChatPage() {
           </div>
         </div>
         <div className="ml-auto flex items-center gap-2">
-          {isLoggedIn ? (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setHealthOpen(true)}
-            >
-              <ClipboardList className="size-4" />
-              <span className="hidden sm:inline">Meus dados</span>
-            </Button>
-          ) : (
-            <Button variant="outline" size="sm" onClick={() => setLoginOpen(true)}>
-              Entrar
-            </Button>
-          )}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setHealthOpen(true)}
+          >
+            <ClipboardList className="size-4" />
+            <span className="hidden sm:inline">Meus dados</span>
+          </Button>
         </div>
       </header>
 
@@ -156,7 +136,7 @@ export default function ChatPage() {
                   <MessageBubble
                     role={isUser ? 'user' : 'assistant'}
                     content={getText(message)}
-                    initials={initials}
+                    initials="V"
                   />
                   {urgency && (
                     <div className="ml-11 mr-11 sm:mr-0">
@@ -199,13 +179,6 @@ export default function ChatPage() {
         </div>
       </div>
 
-      <LoginDialog
-        open={loginOpen}
-        onOpenChange={setLoginOpen}
-        title="Continue sua triagem"
-        description="Entre ou crie uma conta para acompanhar seu histórico e personalizar o atendimento."
-        onLoggedIn={handleLoggedIn}
-      />
       <HealthFormDialog open={healthOpen} onOpenChange={setHealthOpen} />
     </div>
   )

@@ -7,7 +7,7 @@ import {
   type UIMessage,
 } from 'ai'
 import { runTriage } from '@/lib/triage-engine'
-import type { HealthData } from '@/lib/user-context'
+import type { HealthData } from '@/lib/health-context'
 
 // Com GEMINI_API_KEY no .env a triagem usa o Gemini de verdade; sem a chave
 // (ou se a chamada falhar), cai no demo roteirizado de lib/triage-engine.ts,

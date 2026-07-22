@@ -1,7 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
-import { UserProvider } from '@/lib/user-context'
+import { HealthProvider } from '@/lib/health-context'
 import { ThemeProvider } from '@/components/theme-provider'
 import './globals.css'
 
@@ -47,7 +47,7 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <UserProvider>{children}</UserProvider>
+          <HealthProvider>{children}</HealthProvider>
         </ThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

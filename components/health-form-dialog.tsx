@@ -14,7 +14,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import { useUser, type HealthData } from '@/lib/user-context'
+import { useHealth, type HealthData } from '@/lib/health-context'
 
 type HealthFormDialogProps = {
   open: boolean
@@ -27,7 +27,7 @@ export function HealthFormDialog({
   onOpenChange,
   onSaved,
 }: HealthFormDialogProps) {
-  const { healthData, saveHealthData } = useUser()
+  const { healthData, saveHealthData } = useHealth()
   const [form, setForm] = useState<HealthData>(healthData ?? {})
 
   function update(field: keyof HealthData, value: string) {
