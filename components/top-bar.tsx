@@ -49,7 +49,7 @@ export function TopBar() {
           <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
             <HeartPulse className="size-5" />
           </span>
-          <span className="text-lg font-semibold tracking-tight">
+          <span className="font-serif text-lg font-semibold tracking-tight">
             Tria<span className="text-primary">Saúde</span>
           </span>
         </Link>

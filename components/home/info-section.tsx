@@ -114,7 +114,7 @@ export function InfoSection() {
           <span className="text-sm font-semibold uppercase tracking-[0.12em] text-primary">
             Informações de saúde
           </span>
-          <h2 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 className="text-balance font-serif text-3xl font-bold tracking-tight sm:text-4xl">
             Cuide-se com hábitos simples
           </h2>
           <p className="max-w-2xl text-pretty leading-relaxed text-muted-foreground">

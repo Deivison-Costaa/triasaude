@@ -5,8 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-sans-custom), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display), var(--font-sans-custom), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-mono-custom), ui-monospace, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -89,44 +90,53 @@
   --level-3: oklch(0.58 0.2 25);
   --shadow-soft: 0 1px 2px oklch(0.25 0.03 220 / 0.05), 0 4px 16px -4px oklch(0.25 0.03 220 / 0.08);
   --shadow-lift: 0 2px 6px oklch(0.25 0.03 220 / 0.06), 0 16px 32px -12px oklch(0.55 0.11 195 / 0.25);
+  --gradient-from: oklch(0.64 0.12 172);
+  --gradient-to: oklch(0.55 0.12 205);
 }
 
+/* Dark Premium Cinemático — slate profundo (~#0B1220), primary teal mais
+   luminoso/saturado, glass nos cards elevados, glow nos CTAs e no toggle. */
 .dark {
   color-scheme: dark;
-  --background: oklch(0.17 0.015 225);
-  --foreground: oklch(0.96 0.01 200);
-  --card: oklch(0.22 0.02 225);
-  --card-foreground: oklch(0.96 0.01 200);
-  --popover: oklch(0.22 0.02 225);
-  --popover-foreground: oklch(0.96 0.01 200);
-  --primary: oklch(0.72 0.12 185);
-  --primary-foreground: oklch(0.16 0.02 220);
-  --secondary: oklch(0.27 0.025 220);
-  --secondary-foreground: oklch(0.96 0.01 200);
-  --muted: oklch(0.25 0.02 222);
-  --muted-foreground: oklch(0.72 0.02 210);
-  --accent: oklch(0.3 0.04 195);
+  --background: oklch(0.16 0.032 254);
+  --foreground: oklch(0.96 0.01 210);
+  --card: oklch(0.22 0.03 250);
+  --card-foreground: oklch(0.96 0.01 210);
+  --popover: oklch(0.23 0.03 250);
+  --popover-foreground: oklch(0.96 0.01 210);
+  --primary: oklch(0.78 0.16 188);
+  --primary-foreground: oklch(0.15 0.02 230);
+  --secondary: oklch(0.27 0.03 245);
+  --secondary-foreground: oklch(0.95 0.01 210);
+  --muted: oklch(0.24 0.028 248);
+  --muted-foreground: oklch(0.74 0.02 215);
+  --accent: oklch(0.32 0.06 195);
   --accent-foreground: oklch(0.96 0.01 200);
-  --destructive: oklch(0.65 0.2 25);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.72 0.12 185);
-  --chart-1: oklch(0.72 0.12 185);
-  --chart-2: oklch(0.7 0.13 160);
-  --chart-3: oklch(0.65 0.12 240);
-  --chart-4: oklch(0.78 0.14 90);
-  --chart-5: oklch(0.68 0.18 25);
-  --sidebar: oklch(0.2 0.018 225);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.72 0.12 185);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.27 0.025 220);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.68 0.2 25);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.78 0.16 188);
+  --chart-1: oklch(0.78 0.16 188);
+  --chart-2: oklch(0.72 0.14 160);
+  --chart-3: oklch(0.66 0.12 240);
+  --chart-4: oklch(0.8 0.15 90);
+  --chart-5: oklch(0.7 0.19 25);
+  --sidebar: oklch(0.19 0.03 250);
+  --sidebar-foreground: oklch(0.97 0.01 210);
+  --sidebar-primary: oklch(0.78 0.16 188);
+  --sidebar-primary-foreground: oklch(0.15 0.02 230);
+  --sidebar-accent: oklch(0.27 0.03 245);
+  --sidebar-accent-foreground: oklch(0.97 0.01 210);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.72 0.12 185);
+  --sidebar-ring: oklch(0.78 0.16 188);
   --level-1: oklch(0.72 0.14 155);
   --level-2: oklch(0.8 0.14 80);
   --level-3: oklch(0.68 0.19 25);
+  --gradient-from: oklch(0.78 0.16 176);
+  --gradient-to: oklch(0.7 0.14 198);
+  /* Glow de marca — usado em CTAs primários e no toggle de tema. */
+  --glow: 0 0 20px oklch(0.78 0.16 188 / 0.35), 0 0 42px oklch(0.78 0.16 188 / 0.15);
+  --glow-lg: 0 0 32px oklch(0.78 0.16 188 / 0.45), 0 0 64px oklch(0.78 0.16 188 / 0.2);
 }
 
 @layer base {
@@ -138,16 +148,40 @@
   }
 }
 
-/* Gradiente de marca — o ÚNICO gradiente do app */
+/* Gradiente de marca — o ÚNICO gradiente do app (mais luminoso no dark via
+   --gradient-from/--gradient-to, definidos em :root e .dark). */
 .text-gradient {
   background-image: linear-gradient(
     135deg,
-    oklch(0.64 0.12 172) 0%,
-    oklch(0.55 0.12 205) 100%
+    var(--gradient-from) 0%,
+    var(--gradient-to) 100%
   );
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
+}
+
+.brand-gradient-bg {
+  background-image: linear-gradient(
+    135deg,
+    var(--gradient-from) 0%,
+    var(--gradient-to) 100%
+  );
+}
+
+/* Números de destaque (panorama, stats do hero) ganham um glow sutil no
+   dark — nada no light, para não perder contraste/nitidez. */
+.text-glow-number {
+  text-shadow: none;
+}
+.dark .text-glow-number {
+  text-shadow: 0 0 18px oklch(0.78 0.16 188 / 0.35);
+}
+
+/* Grain sutil (3-4%) para o fundo do hero no dark — puramente decorativo. */
+.bg-grain {
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
 /* Leaflet no modo escuro */

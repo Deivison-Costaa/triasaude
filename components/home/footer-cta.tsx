@@ -19,19 +19,19 @@ export function FooterCta() {
     <>
       <section className="py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <Reveal className="relative isolate overflow-hidden rounded-3xl bg-linear-135 from-[oklch(0.64_0.12_172)] to-[oklch(0.55_0.12_205)] px-6 py-12 text-center text-primary-foreground sm:px-12">
-            {/* Aurora backdrop — mesmos blobs do hero, único gradiente/efeito reaproveitado */}
+          <Reveal className="brand-gradient-bg relative isolate overflow-hidden rounded-3xl px-6 py-12 text-center text-primary-foreground sm:px-12">
+            {/* Aurora backdrop — mesmos blobs do hero, único gradiente/efeito reaproveitado; mais intensa no dark */}
             <div
               aria-hidden
-              className="pointer-events-none absolute -top-24 -left-20 size-[40rem] animate-[aurora-drift_14s_ease-in-out_infinite_alternate] rounded-full bg-primary/20 blur-3xl dark:bg-primary/10"
+              className="pointer-events-none absolute -top-24 -left-20 size-[40rem] animate-[aurora-drift_14s_ease-in-out_infinite_alternate] rounded-full bg-primary/20 blur-3xl dark:size-[48rem] dark:bg-primary/30"
             />
             <div
               aria-hidden
-              className="pointer-events-none absolute -bottom-24 -right-16 size-[40rem] animate-[aurora-drift_14s_ease-in-out_infinite_alternate] rounded-full bg-[oklch(0.65_0.13_160)]/15 blur-3xl [animation-delay:-7s] dark:bg-[oklch(0.65_0.13_160)]/8"
+              className="pointer-events-none absolute -bottom-24 -right-16 size-[40rem] animate-[aurora-drift_14s_ease-in-out_infinite_alternate] rounded-full bg-[oklch(0.65_0.13_160)]/15 blur-3xl [animation-delay:-7s] dark:size-[48rem] dark:bg-[oklch(0.72_0.16_155)]/25"
             />
 
             <div className="relative flex flex-col items-center gap-6">
-              <h2 className="max-w-2xl text-balance text-3xl font-bold tracking-tight sm:text-4xl">
+              <h2 className="max-w-2xl text-balance font-serif text-3xl font-bold tracking-tight sm:text-4xl">
                 Não sabe se deve procurar um médico?
               </h2>
               <p className="max-w-xl text-pretty text-primary-foreground/85">
@@ -47,7 +47,7 @@ export function FooterCta() {
                   href="/chat"
                   className={cn(
                     buttonVariants({ size: 'lg', variant: 'secondary' }),
-                    'text-base',
+                    'text-base dark:shadow-[var(--glow)]',
                   )}
                 >
                   Começar triagem
@@ -67,7 +67,7 @@ export function FooterCta() {
                 <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                   <HeartPulse className="size-5" />
                 </span>
-                <span className="text-lg font-semibold">
+                <span className="font-serif text-lg font-semibold">
                   Tria<span className="text-primary">Saúde</span>
                 </span>
               </Link>

@@ -1,18 +1,27 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google'
 import { HealthProvider } from '@/lib/health-context'
 import { ThemeProvider } from '@/components/theme-provider'
 import './globals.css'
 
-const geistSans = Geist({
+// Corpo/UI: legibilidade máxima em qualquer tamanho.
+const fontSans = Inter({
   subsets: ['latin'],
-  variable: '--font-geist-sans',
+  variable: '--font-sans-custom',
 })
 
-const geistMono = Geist_Mono({
+// Display: usado em títulos (h1/h2) via utilitário `font-serif` — traço
+// geométrico e técnico, assinatura do visual "Dark Premium Cinemático".
+const fontDisplay = Space_Grotesk({
   subsets: ['latin'],
-  variable: '--font-geist-mono',
+  weight: ['500', '600', '700'],
+  variable: '--font-display',
+})
+
+const fontMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono-custom',
 })
 
 export const metadata: Metadata = {
@@ -25,7 +34,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#f5fbfb' },
-    { media: '(prefers-color-scheme: dark)', color: '#12181f' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b1220' },
   ],
 }
 
@@ -37,13 +46,13 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`bg-background ${geistSans.variable} ${geistMono.variable}`}
+      className={`bg-background ${fontSans.variable} ${fontDisplay.variable} ${fontMono.variable}`}
       suppressHydrationWarning
     >
       <body className="font-sans antialiased">
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
+          defaultTheme="dark"
           enableSystem={false}
           disableTransitionOnChange
         >

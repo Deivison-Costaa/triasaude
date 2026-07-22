@@ -103,7 +103,7 @@ export function CampaignsSection() {
           <span className="text-sm font-semibold uppercase tracking-[0.12em] text-primary">
             Campanhas de prevenção
           </span>
-          <h2 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 className="text-balance font-serif text-3xl font-bold tracking-tight sm:text-4xl">
             Prevenir é o melhor remédio
           </h2>
           <p className="max-w-2xl text-pretty leading-relaxed text-muted-foreground">

@@ -142,7 +142,7 @@ export function HealthDataSection() {
           <span className="text-sm font-semibold uppercase tracking-[0.12em] text-primary">
             Panorama da saúde no Brasil
           </span>
-          <h2 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 className="text-balance font-serif text-3xl font-bold tracking-tight sm:text-4xl">
             Números que mostram por que a triagem certa importa
           </h2>
           <p className="max-w-2xl text-pretty leading-relaxed text-muted-foreground">
@@ -185,7 +185,7 @@ export function HealthDataSection() {
                       </span>
                     </CardHeader>
                     <CardContent className="flex flex-col gap-2">
-                      <p className="text-3xl font-bold tabular-nums tracking-tight sm:text-4xl">
+                      <p className="text-glow-number text-3xl font-bold tabular-nums tracking-tight sm:text-4xl">
                         {stat.kind === 'count' ? (
                           <CountUp value={stat.value} suffix={stat.suffix ?? ''} />
                         ) : (

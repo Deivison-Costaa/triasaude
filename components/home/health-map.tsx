@@ -52,7 +52,7 @@ export function HealthMap() {
           <span className="text-sm font-semibold uppercase tracking-wide text-primary">
             Unidades de saúde
           </span>
-          <h2 className="text-balance text-3xl font-bold tracking-tight">
+          <h2 className="text-balance font-serif text-3xl font-bold tracking-tight">
             Encontre atendimento perto de você
           </h2>
           <p className="max-w-2xl text-pretty text-muted-foreground">
