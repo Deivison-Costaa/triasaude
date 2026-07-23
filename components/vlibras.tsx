@@ -26,7 +26,13 @@ export function VLibras() {
         src="https://vlibras.gov.br/app/vlibras-plugin.js"
         strategy="lazyOnload"
         onLoad={() => {
-          if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app')
+          if (!window.VLibras) return
+          new window.VLibras.Widget('https://vlibras.gov.br/app')
+          // O plugin monta o widget inteiro dentro de um handler que ele
+          // registra em `window.onload`. Como o script é carregado depois do
+          // load da página (lazyOnload), esse evento já passou e o widget
+          // nunca seria construído — daí o disparo manual.
+          if (document.readyState === 'complete') window.dispatchEvent(new Event('load'))
         }}
       />
     </>
