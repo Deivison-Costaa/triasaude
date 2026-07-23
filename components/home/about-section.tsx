@@ -6,26 +6,25 @@ import { Reveal, RevealGroup, RevealItem } from '@/components/motion/reveal'
 
 /**
  * Seção "Sobre o projeto" — projeto de extensão da UFPB.
- *
- * ATENÇÃO (Flávio): edite as constantes abaixo com o conteúdo definitivo.
- * - PROJECT_ABOUT: parágrafos de apresentação do projeto de extensão
- * - TEAM: membros da equipe (nome + papel)
- * - COMMUNITY: comunidade atendida e objetivo
+ * Conteúdo alinhado com a seção 6 do README.md.
  */
 const PROJECT_ABOUT = [
-  'O TriaSaúde é um projeto de extensão desenvolvido por estudantes do Centro de Informática da UFPB. [EDITAR: complete a apresentação do projeto — contexto, disciplina/professor orientador e proposta.]',
-  '[EDITAR: segundo parágrafo opcional — motivação e relação com a comunidade.]',
+  'O TriaSaúde é um projeto de extensão universitária concebido e desenvolvido no âmbito do Centro de Informática da Universidade Federal da Paraíba (UFPB). A proposta é conectar o conhecimento científico e tecnológico produzido na universidade com as demandas reais da sociedade e do SUS.',
+  'Mais do que um assistente de triagem, o portal funciona como uma central de informação e educação em saúde pública: reúne estatísticas oficiais do SUS, guias de hábitos saudáveis, campanhas nacionais de prevenção e um mapa interativo das unidades de atendimento.',
 ]
 
 const COMMUNITY = {
   title: 'Comunidade atendida',
-  text: '[EDITAR: descreva a comunidade-alvo em João Pessoa - PB e como o projeto a atende — ex: moradores que buscam orientação sobre onde procurar atendimento no SUS.]',
+  text: 'Moradores de João Pessoa - PB e região metropolitana. O projeto ajuda a população a compreender a rede assistencial e a decidir onde buscar atendimento no SUS, reduzindo barreiras de acesso à saúde.',
 }
 
-const TEAM: Array<{ name: string; role: string }> = [
-  { name: 'Deivison Costa', role: '[EDITAR: papel]' },
-  { name: '[EDITAR: nome]', role: '[EDITAR: papel]' },
-  { name: '[EDITAR: nome]', role: '[EDITAR: papel]' },
+const TEAM: string[] = [
+  'Deivison Costa',
+  'Bruno Almeida dos Santos',
+  'Flávio Mesquita Marinho',
+  'Giancarlo Cavalcante',
+  'Herlan Lima',
+  'John Victor',
 ]
 
 export function AboutSection() {
@@ -85,13 +84,12 @@ export function AboutSection() {
                   <Users className="size-5" />
                 </span>
                 <h3 className="text-lg font-semibold">Equipe</h3>
-                <ul className="flex flex-col gap-1.5 text-sm leading-relaxed text-muted-foreground">
-                  {TEAM.map((m) => (
-                    <li key={m.name}>
-                      <span className="font-medium text-foreground">{m.name}</span>
-                      {' — '}
-                      {m.role}
-                    </li>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  Estudantes do Centro de Informática — UFPB.
+                </p>
+                <ul className="flex flex-col gap-1.5 text-sm leading-relaxed text-foreground">
+                  {TEAM.map((name) => (
+                    <li key={name}>{name}</li>
                   ))}
                 </ul>
               </CardContent>
