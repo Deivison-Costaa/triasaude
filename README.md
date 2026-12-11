@@ -1,5 +1,7 @@
 # TriaSaúde — Triagem Médica Inteligente com Chatbot AI
 
+**Site:** https://triasaude-jp.vercel.app · Projeto de extensão da UCE – Projeto Integrado III (UFPB, 2026.2)
+
 ## 1. Introdução
 
 O **TriaSaúde** é uma plataforma web moderna e abrangente desenvolvida para transformar, agilizar e democratizar o acesso à orientação e triagem preliminar de saúde. Através de uma interface conversacional intuitiva alimentada por Inteligência Artificial (utilizando o modelo Gemini da Google via Vercel AI SDK), o sistema permite que cidadãos relatem seus sintomas em linguagem natural, informem seus dados vitais e recebam uma classificação prévia do nível de urgência médica, acompanhada de recomendações de cuidado imediatas e seguras.
@@ -260,6 +262,8 @@ pnpm typecheck   # verificação de tipos
 ```
 
 Sem a `GEMINI_API_KEY`, o chat funciona só com o motor local.
+
+Cada envio para a branch `main` publica o site na Vercel automaticamente. Antes de enviar, rode `pnpm test` e `pnpm typecheck`.
 
 ---
 
