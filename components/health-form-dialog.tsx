@@ -19,28 +19,12 @@ import { useHealth, type HealthData } from '@/lib/health-context'
 type HealthFormDialogProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
-  onSaved?: () => void
 }
 
 export function HealthFormDialog({
   open,
   onOpenChange,
-  onSaved,
 }: HealthFormDialogProps) {
-  const { healthData, saveHealthData } = useHealth()
-  const [form, setForm] = useState<HealthData>(healthData ?? {})
-
-  function update(field: keyof HealthData, value: string) {
-    setForm((prev) => ({ ...prev, [field]: value }))
-  }
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    saveHealthData(form)
-    onOpenChange(false)
-    onSaved?.()
-  }
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
@@ -55,6 +39,31 @@ export function HealthFormDialog({
           </DialogDescription>
         </DialogHeader>
 
+        <HealthForm onDone={() => onOpenChange(false)} />
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+/**
+ * Componente separado porque o conteúdo do diálogo só é montado ao abrir: assim
+ * o formulário já nasce com os dados salvos, lidos do localStorage.
+ */
+function HealthForm({ onDone }: { onDone: () => void }) {
+  const { healthData, hasHealthData, saveHealthData, clearHealthData } = useHealth()
+  const [form, setForm] = useState<HealthData>(healthData ?? {})
+
+  function update(field: keyof HealthData, value: string) {
+    setForm((prev) => ({ ...prev, [field]: value }))
+  }
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    saveHealthData(form)
+    onDone()
+  }
+
+  return (
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="grid grid-cols-2 gap-4">
             <Field label="Idade" htmlFor="age">
@@ -159,8 +168,9 @@ export function HealthFormDialog({
 
           <p className="flex items-start gap-1.5 border-t pt-3 text-xs leading-relaxed text-muted-foreground">
             <ShieldCheck className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-            Demonstração — seus dados ficam apenas neste navegador, em nenhum
-            servidor.
+            Os dados ficam salvos só neste navegador. Quando você conversa com a
+            assistente, eles vão junto com a mensagem para a IA do Google
+            (Gemini). Não escreva nome, CPF ou endereço.
           </p>
 
           <DialogFooter className="gap-2 sm:gap-0">
@@ -168,17 +178,15 @@ export function HealthFormDialog({
               type="button"
               variant="ghost"
               onClick={() => {
-                onOpenChange(false)
-                onSaved?.()
+                if (hasHealthData) clearHealthData()
+                onDone()
               }}
             >
-              Pular por agora
+              {hasHealthData ? 'Apagar meus dados' : 'Pular por agora'}
             </Button>
             <Button type="submit">Salvar e continuar</Button>
           </DialogFooter>
         </form>
-      </DialogContent>
-    </Dialog>
   )
 }
 

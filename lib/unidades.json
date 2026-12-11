@@ -1,0 +1,1276 @@
+{
+ "consultadoEm": "2026-12-11",
+ "unidades": [
+  {
+   "id": 2399628,
+   "name": "Complexo Hospitalar de Mangabeira (Ortotrauma)",
+   "type": "emergencia",
+   "address": "Rua Agente Fiscal José Costa Duarte, S/N, Mangabeira",
+   "phone": null,
+   "hours": "24 horas",
+   "lat": -7.17501,
+   "lng": -34.84056,
+   "note": "Ortopedia e trauma"
+  },
+  {
+   "id": 2593262,
+   "name": "Hospital de Emergência e Trauma Senador Humberto Lucena",
+   "type": "emergencia",
+   "address": "Dr Orestes Lisboa, S/N, Pedro Gondim",
+   "phone": null,
+   "hours": "24 horas",
+   "lat": -7.11605,
+   "lng": -34.84281,
+   "note": "Emergência e trauma"
+  },
+  {
+   "id": 2400324,
+   "name": "Hospital Edson Ramalho",
+   "type": "emergencia",
+   "address": "Eugenio de Lucena Neiva, S/N, Jardim 13 de Maio",
+   "phone": "(83) 3218-7988",
+   "hours": "24 horas",
+   "lat": -7.1181,
+   "lng": -34.86637,
+   "note": "Adulto"
+  },
+  {
+   "id": 2399318,
+   "name": "Hospital Infantil Arlinda Marques",
+   "type": "emergencia",
+   "address": "Alberto de Brito, S/N, Jaguaribe",
+   "phone": null,
+   "hours": "24 horas",
+   "lat": -7.1293,
+   "lng": -34.87525,
+   "note": "Crianças"
+  },
+  {
+   "id": 2399636,
+   "name": "Hospital Municipal Valentina",
+   "type": "emergencia",
+   "address": "R Mariangela L Peixoto, S/N, Valentina",
+   "phone": "(83) 3218-9404",
+   "hours": "24 horas",
+   "lat": -7.19941,
+   "lng": -34.8539,
+   "note": "Crianças"
+  },
+  {
+   "id": 9601473,
+   "name": "UPA Bancários (Dr. Luiz Lindbergh Farias)",
+   "type": "emergencia",
+   "address": "Rua Empresario João Rodrigues Alves, S/N, Bancários",
+   "phone": null,
+   "hours": "24 horas",
+   "lat": -7.14819,
+   "lng": -34.8426
+  },
+  {
+   "id": 9132686,
+   "name": "UPA Cruz das Armas (Augusto Almeida Filho)",
+   "type": "emergencia",
+   "address": "Avenida Cruz das Armas, 1296, Cruz das Armas",
+   "phone": "(83) 3214-3773",
+   "hours": "24 horas",
+   "lat": -7.14314,
+   "lng": -34.8907
+  },
+  {
+   "id": 6940315,
+   "name": "UPA Oceania",
+   "type": "emergencia",
+   "address": "Av Gov Flávio Ribeiro Coutinho, 70, Aeroclube",
+   "phone": "(83) 3218-9896",
+   "hours": "24 horas",
+   "lat": -7.09736,
+   "lng": -34.84081
+  },
+  {
+   "id": 7561792,
+   "name": "UPA Valentina (Célio Pires de Sá)",
+   "type": "emergencia",
+   "address": "Rua Estevam Lopes Galvao, 1, Valentina",
+   "phone": "(83) 3237-7068",
+   "hours": "24 horas",
+   "lat": -7.19815,
+   "lng": -34.84623
+  },
+  {
+   "id": 2399717,
+   "name": "Complexo Clementino Fraga",
+   "type": "hospital",
+   "address": "Ester Borges, S/N, Jaguaribe",
+   "phone": null,
+   "hours": "24 horas",
+   "lat": -7.13132,
+   "lng": -34.87366,
+   "note": "Doenças infecciosas"
+  },
+  {
+   "id": 2399067,
+   "name": "Complexo Psiquiátrico Juliano Moreira",
+   "type": "hospital",
+   "address": "Av Dom Pedro II, 1826, Torre",
+   "phone": "(83) 3218-7563",
+   "hours": "24 horas",
+   "lat": -7.13764,
+   "lng": -34.8541,
+   "note": "Saúde mental"
+  },
+  {
+   "id": 2707527,
+   "name": "Hospital da Mulher Dona Creuza Pires",
+   "type": "hospital",
+   "address": "Av Cruz das Armas, 01581, Cruz das Armas",
+   "phone": "(83) 3215-6066",
+   "hours": "24 horas",
+   "lat": -7.14577,
+   "lng": -34.8917,
+   "note": "Saúde da mulher"
+  },
+  {
+   "id": 2399555,
+   "name": "Hospital Municipal Santa Isabel",
+   "type": "hospital",
+   "address": "Praça Caldas Brandao, S/N, Jardim das Acacias",
+   "phone": "(83) 3214-1612",
+   "hours": "24 horas",
+   "lat": -7.11789,
+   "lng": -34.86996,
+   "note": "Atendimento encaminhado"
+  },
+  {
+   "id": 2400243,
+   "name": "Hospital Universitário Lauro Wanderley (HULW/UFPB)",
+   "type": "hospital",
+   "address": "Tabeliao Stanislau Eloy, S/N, Castelo Branco",
+   "phone": "(83) 3216-7053",
+   "hours": "24 horas",
+   "lat": -7.13597,
+   "lng": -34.84256,
+   "note": "Atendimento encaminhado"
+  },
+  {
+   "id": 2399644,
+   "name": "Instituto Cândida Vargas",
+   "type": "hospital",
+   "address": "Av Coremas, S/N, Jaguaribe",
+   "phone": "(83) 3214-1840",
+   "hours": "24 horas",
+   "lat": -7.12594,
+   "lng": -34.87554,
+   "note": "Maternidade"
+  },
+  {
+   "id": 2398915,
+   "name": "Policlínica Municipal Cristo",
+   "type": "policlinica",
+   "address": "Rua Olivia de Almeida Guerra, S/N, Cristo",
+   "phone": "(83) 3214-2621",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.16136,
+   "lng": -34.87597
+  },
+  {
+   "id": 5631742,
+   "name": "Policlínica Municipal da Pessoa Idosa",
+   "type": "policlinica",
+   "address": "Praça Caldas Brandao, S/N, Tambiá",
+   "phone": "(83) 3214-4817",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.11824,
+   "lng": -34.87256
+  },
+  {
+   "id": 2399253,
+   "name": "Policlínica Municipal das Praias",
+   "type": "policlinica",
+   "address": "Av Olinda, S/N, Tambaú",
+   "phone": "(83) 3213-7754",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.11328,
+   "lng": -34.82736
+  },
+  {
+   "id": 2399229,
+   "name": "Policlínica Municipal de Mandacaru",
+   "type": "policlinica",
+   "address": "Rua Mascarenhas de Morais, S/N, Mandacaru",
+   "phone": "(83) 3213-7595",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": 2399970,
+   "name": "Policlínica Municipal Jaguaribe",
+   "type": "policlinica",
+   "address": "Rua Alberto de Brito, S/N, Jaguaribe",
+   "phone": null,
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.1271,
+   "lng": -34.87762
+  },
+  {
+   "id": 3442063,
+   "name": "Policlínica Municipal Mangabeira",
+   "type": "policlinica",
+   "address": "Rua Elias Pereira de Araújo, S/N, Mangabeira I",
+   "phone": "(83) 3213-7589",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.17238,
+   "lng": -34.83809
+  },
+  {
+   "id": 6509258,
+   "name": "CAPS AD David Capistrano",
+   "type": "caps",
+   "address": "Rua Professor Alvaro de Carvalho, S/N, Tambauzinho",
+   "phone": "(83) 3213-7616",
+   "hours": "24 horas",
+   "lat": -7.12126,
+   "lng": -34.85075
+  },
+  {
+   "id": 2399873,
+   "name": "CAPS AD Jovem Cidadao",
+   "type": "caps",
+   "address": "Rua Saffa Said Abel da Cunha, 326, Tambauzinho",
+   "phone": "(83) 3218-5902",
+   "hours": "24 horas",
+   "lat": -7.12354,
+   "lng": -34.84788
+  },
+  {
+   "id": 2757397,
+   "name": "CAPS Dr Gutemberg Botelho",
+   "type": "caps",
+   "address": "Avenida Minas Gerais, 409, Bairro dos Estados",
+   "phone": "(83) 3211-6700",
+   "hours": "24 horas",
+   "lat": -7.11458,
+   "lng": -34.85786
+  },
+  {
+   "id": 2400006,
+   "name": "CAPS III Caminhar",
+   "type": "caps",
+   "address": "R Paulino Santos Coelho, S/N, Jardim Cidade Universitária",
+   "phone": "(83) 3218-5914",
+   "hours": "24 horas",
+   "lat": -7.15929,
+   "lng": -34.83522
+  },
+  {
+   "id": 5971136,
+   "name": "CAPSI Infanto Juvenil Cirandar",
+   "type": "caps",
+   "address": "Rua Gouveia da Nóbrega, S/N, Róger",
+   "phone": "(83) 3214-6079",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.11342,
+   "lng": -34.8776
+  },
+  {
+   "id": 2400030,
+   "name": "Centro de Saúde Francisco das Chagas Soares",
+   "type": "ubs",
+   "address": "Rua Maria Dias de Oliveira, S/N, 13 de Maio",
+   "phone": "(83) 3214-7144",
+   "hours": "Manhã, tarde e noite",
+   "lat": -7.10769,
+   "lng": -34.868
+  },
+  {
+   "id": 2399261,
+   "name": "Centro de Saúde Lourival Gouveia Moura",
+   "type": "ubs",
+   "address": "Rua Alfredo José Athaide, S/N, Mandacaru",
+   "phone": null,
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.09914,
+   "lng": -34.86816
+  },
+  {
+   "id": 3063798,
+   "name": "USF Água Fria",
+   "type": "ubs",
+   "address": "Rua Lourenco Vieira de Souza, 87, Jardim São Paulo",
+   "phone": "(83) 3218-9717",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.15229,
+   "lng": -34.84709
+  },
+  {
+   "id": 2756099,
+   "name": "USF Alto do Céu I",
+   "type": "ubs",
+   "address": "Rua Benito Machado, 13, Mandacaru",
+   "phone": "(83) 3214-7127",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.09396,
+   "lng": -34.86484
+  },
+  {
+   "id": 2755971,
+   "name": "USF Alto do Céu II",
+   "type": "ubs",
+   "address": "Rua Padre Antônio Diogo Feijo, 178, Mandacaru",
+   "phone": "(83) 3214-7128",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.09585,
+   "lng": -34.86236
+  },
+  {
+   "id": 2798514,
+   "name": "USF Alto do Mateus I",
+   "type": "ubs",
+   "address": "Rua João Marinho da Silva, S/N, Alto do Mateus",
+   "phone": "(83) 3218-9243",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.13622,
+   "lng": -34.91284
+  },
+  {
+   "id": 3011836,
+   "name": "USF Alto do Mateus VI",
+   "type": "ubs",
+   "address": "Rua Ataulfo Alves, 204, Alto do Mateus",
+   "phone": "(83) 3218-9257",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.13168,
+   "lng": -34.91231
+  },
+  {
+   "id": 9175377,
+   "name": "USF Anayde Beiriz",
+   "type": "ubs",
+   "address": "Rua das Indústrias, 100, Distrito Industrial",
+   "phone": "(83) 3218-6000",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.17675,
+   "lng": -34.91724
+  },
+  {
+   "id": 3006875,
+   "name": "USF Bairro dos Novais I",
+   "type": "ubs",
+   "address": "Coronel Adolfo Massa, S/N, Bairro dos Novais",
+   "phone": "(83) 3218-9188",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.15104,
+   "lng": -34.8997
+  },
+  {
+   "id": 9085378,
+   "name": "USF Bairro dos Novais VI",
+   "type": "ubs",
+   "address": "Rua Tertuliano Tavares de Araújo, 58, Alto do Mateus",
+   "phone": "(83) 3218-6000",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.14836,
+   "lng": -34.90671
+  },
+  {
+   "id": 2808900,
+   "name": "USF Castelo Branco I",
+   "type": "ubs",
+   "address": "Rua Abdon Milanez, S/N, Castelo Branco",
+   "phone": "(83) 3211-7134",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.13019,
+   "lng": -34.84258
+  },
+  {
+   "id": 3063666,
+   "name": "USF Colibris I",
+   "type": "ubs",
+   "address": "Rua Fernando Torres, S/N, José Américo",
+   "phone": "(83) 3218-9174",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.17379,
+   "lng": -34.85704
+  },
+  {
+   "id": 7825803,
+   "name": "USF Colibris II",
+   "type": "ubs",
+   "address": "Rua José Targino de Castro, S/N, Cidade dos Colibris",
+   "phone": null,
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.15783,
+   "lng": -34.84743
+  },
+  {
+   "id": 3004872,
+   "name": "USF Cordão Encarnado I",
+   "type": "ubs",
+   "address": "R Martim Leitao, 249, Varadouro",
+   "phone": null,
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.12483,
+   "lng": -34.88813
+  },
+  {
+   "id": 3003930,
+   "name": "USF Cordão Encarnado II",
+   "type": "ubs",
+   "address": "Avenida Trincheiras, 775, Centro",
+   "phone": "(83) 3218-9867",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.12928,
+   "lng": -34.8835
+  },
+  {
+   "id": 3016390,
+   "name": "USF Cruz das Armas III",
+   "type": "ubs",
+   "address": "Rua Franca Leite, 115, Cruz das Armas",
+   "phone": "(83) 3215-6080",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.15225,
+   "lng": -34.89117
+  },
+  {
+   "id": 3063224,
+   "name": "USF Cruz das Armas IV",
+   "type": "ubs",
+   "address": "Rua Engenheiro Retumba, 207, Cruz das Armas",
+   "phone": "(83) 3215-6137",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.14736,
+   "lng": -34.89024
+  },
+  {
+   "id": 3063704,
+   "name": "USF Doce Mãe de Deus",
+   "type": "ubs",
+   "address": "Rua José Carlos Brandao, S/N, Valentina II",
+   "phone": "(83) 3218-9090",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.19221,
+   "lng": -34.8514
+  },
+  {
+   "id": 3063658,
+   "name": "USF Eucalipto",
+   "type": "ubs",
+   "address": "Rua Leonardo Cerqueira Castro, S/N, Jardim Cidade Universitária",
+   "phone": "(83) 3214-5726",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": 3446107,
+   "name": "USF Funcionários II 2 Etapa",
+   "type": "ubs",
+   "address": "Rua Francisco Inácio Silva, 200, Funcionários II",
+   "phone": "(83) 3214-1964",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.17924,
+   "lng": -34.88586
+  },
+  {
+   "id": 3007510,
+   "name": "USF Integrada Altiplano",
+   "type": "ubs",
+   "address": "Rua Professor Emilio de Araújo Chaves, S/N, Altiplano",
+   "phone": "(83) 3252-1070",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.1339,
+   "lng": -34.82728
+  },
+  {
+   "id": 2756102,
+   "name": "USF Integrada Alto do Céu",
+   "type": "ubs",
+   "address": "Rua Porfirio Ribeiro, S/N, Alto do Céu",
+   "phone": "(83) 3214-7129",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.09964,
+   "lng": -34.86713
+  },
+  {
+   "id": 3014304,
+   "name": "USF Integrada Bairro das Indústrias",
+   "type": "ubs",
+   "address": "Rua Manoel de Paula Magalhães, S/N, Bairro das Indústrias",
+   "phone": "(83) 3218-9703",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": 3442101,
+   "name": "USF Integrada Bancários",
+   "type": "ubs",
+   "address": "Rua Esmeralda Gomes Vieira, S/N, Bancários",
+   "phone": "(83) 3214-5709",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.14518,
+   "lng": -34.83919
+  },
+  {
+   "id": 3442128,
+   "name": "USF Integrada Bessa",
+   "type": "ubs",
+   "address": "Rua Napoleao Gomes Varela, S/N, Bessa",
+   "phone": "(83) 3218-8002",
+   "hours": "Manhã, tarde e noite",
+   "lat": -7.07095,
+   "lng": -34.83902
+  },
+  {
+   "id": 4961412,
+   "name": "USF Integrada Boa Esperança",
+   "type": "ubs",
+   "address": "Rua Joana Maria da Silva, S/N, Gramame",
+   "phone": "(83) 99143-8169",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": 3063690,
+   "name": "USF Integrada Caminho do Sol",
+   "type": "ubs",
+   "address": "Rua Coronel Francisco Monteiro Segundo, S/N, Valentina",
+   "phone": "(83) 3218-9112",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.20956,
+   "lng": -34.85207
+  },
+  {
+   "id": 4777921,
+   "name": "USF Integrada Canaã",
+   "type": "ubs",
+   "address": "Rua Madagascar, S/N, Mumbaba",
+   "phone": "(83) 3213-7597",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.18399,
+   "lng": -34.93009
+  },
+  {
+   "id": 2808919,
+   "name": "USF Integrada Cidade Recreio",
+   "type": "ubs",
+   "address": "Rua Desembargador Rivaldo Pereira, S/N, Portal do Sol",
+   "phone": "(83) 3214-8304",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.13064,
+   "lng": -34.8289
+  },
+  {
+   "id": 3446069,
+   "name": "USF Integrada Cidade Verde",
+   "type": "ubs",
+   "address": "Rua Leopoldo Pereira de Lima, S/N, Mangabeira VIII",
+   "phone": "(83) 3238-1169",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.17903,
+   "lng": -34.83245
+  },
+  {
+   "id": 7695268,
+   "name": "USF Integrada Colinas do Sul II",
+   "type": "ubs",
+   "address": "Aposentada Clotilde Maria da Conceição, S/N, Gramame",
+   "phone": "(83) 3235-6575",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.21058,
+   "lng": -34.89464
+  },
+  {
+   "id": 3063577,
+   "name": "USF Integrada Complexo Verde Mares",
+   "type": "ubs",
+   "address": "Rua Eustaquio da Fonseca, S/N, Mangabeira VIII",
+   "phone": "(83) 98645-8327",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.18044,
+   "lng": -34.83095
+  },
+  {
+   "id": 5819830,
+   "name": "USF Integrada Costa do Sol",
+   "type": "ubs",
+   "address": "Rua das Cerejeiras, 100, Costa do Sol",
+   "phone": null,
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": 2798549,
+   "name": "USF Integrada Costa e Silva",
+   "type": "ubs",
+   "address": "Rua Graciliano Delgado, S/N, Costa e Silva",
+   "phone": "(83) 3218-9079",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.18022,
+   "lng": -34.89633
+  },
+  {
+   "id": 2808935,
+   "name": "USF Integrada Cruz das Armas I",
+   "type": "ubs",
+   "address": "Avenida Cruz das Armas, S/N, Cruz das Armas",
+   "phone": "(83) 3215-6134",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.15336,
+   "lng": -34.89499
+  },
+  {
+   "id": 3063259,
+   "name": "USF Integrada Cruz das Armas II",
+   "type": "ubs",
+   "address": "Rua Tomas Gomes da Silva, S/N, Cruz das Armas",
+   "phone": "(83) 3218-1887",
+   "hours": "Somente à tarde, de segunda a sexta",
+   "lat": -7.15555,
+   "lng": -34.8888
+  },
+  {
+   "id": 3006212,
+   "name": "USF Integrada Cuiá",
+   "type": "ubs",
+   "address": "Rua Adalgisa Carneiro Cavalcante, S/N, Cuiá",
+   "phone": "(83) 3218-9282",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.18367,
+   "lng": -34.8634
+  },
+  {
+   "id": 3006077,
+   "name": "USF Integrada Distrito Mecânico",
+   "type": "ubs",
+   "address": "Rua Projetada Q S, S/N, Trincheiras",
+   "phone": "(83) 3214-3094",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.12559,
+   "lng": -34.89206
+  },
+  {
+   "id": 3063461,
+   "name": "USF Integrada Espaço Saúde",
+   "type": "ubs",
+   "address": "Rua Horacio Trajano de Oliviera, S/N, Cristo",
+   "phone": "(83) 3218-5242",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.15957,
+   "lng": -34.87018
+  },
+  {
+   "id": 3014266,
+   "name": "USF Integrada Funcionários I",
+   "type": "ubs",
+   "address": "Rua Ambrosio Vitorino Pontes, S/N, Oitizeiro",
+   "phone": "(83) 3218-9147",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.15353,
+   "lng": -34.90305
+  },
+  {
+   "id": 3063380,
+   "name": "USF Integrada Funcionários III IV e Presidente Médici",
+   "type": "ubs",
+   "address": "Rua Teresinha de Oliveira Justa, S/N, Funcionários IV",
+   "phone": "(83) 3233-8551",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": 3446115,
+   "name": "USF Integrada Geisel",
+   "type": "ubs",
+   "address": "Rua José Darci Ferreira, S/N, Geisel",
+   "phone": "(83) 3218-9168",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.1775,
+   "lng": -34.87249
+  },
+  {
+   "id": 2399016,
+   "name": "USF Integrada Grotão",
+   "type": "ubs",
+   "address": "Rua Severino Bento de Morais, 13, Grotão",
+   "phone": "(83) 3218-9167",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.18457,
+   "lng": -34.88129
+  },
+  {
+   "id": 2755963,
+   "name": "USF Integrada Ilha do Bispo",
+   "type": "ubs",
+   "address": "Rua Apolonio Sales Miranda, S/N, Ilha do Bispo",
+   "phone": "(83) 3218-5980",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.12686,
+   "lng": -34.90036
+  },
+  {
+   "id": 2756056,
+   "name": "USF Integrada Integrando Vidas",
+   "type": "ubs",
+   "address": "Rua Adailson Nunes, S/N, João Paulo II",
+   "phone": "(83) 3218-9207",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.18056,
+   "lng": -34.87683
+  },
+  {
+   "id": 3063712,
+   "name": "USF Integrada Ipiranga",
+   "type": "ubs",
+   "address": "Rua São Luiz, S/N, Valentina",
+   "phone": "(83) 98645-8774",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.20346,
+   "lng": -34.85548
+  },
+  {
+   "id": 5818516,
+   "name": "USF Integrada Jardim Cidade Universitária",
+   "type": "ubs",
+   "address": "Rua Manoel Albino Vidal da Silva, 90, Jardim Cidade Universitária",
+   "phone": "(83) 3213-7601",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.15221,
+   "lng": -34.83091
+  },
+  {
+   "id": 2798565,
+   "name": "USF Integrada Jardim Planalto",
+   "type": "ubs",
+   "address": "Rua Engenheiro Avidos, 805, Oitizeiro",
+   "phone": "(83) 3218-9100",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.15222,
+   "lng": -34.89538
+  },
+  {
+   "id": 2756072,
+   "name": "USF Integrada Jardim Saúde",
+   "type": "ubs",
+   "address": "Rua Poeta Victor Hugo, S/N, Jardim Veneza",
+   "phone": "(83) 3218-9290",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.16405,
+   "lng": -34.90337
+  },
+  {
+   "id": 2798603,
+   "name": "USF Integrada José Américo",
+   "type": "ubs",
+   "address": "Rua Oselmar de Castro Barreto, S/N, José Américo",
+   "phone": "(83) 3218-9078",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.17122,
+   "lng": -34.85953
+  },
+  {
+   "id": 3053407,
+   "name": "USF Integrada Mangabeira",
+   "type": "ubs",
+   "address": "Rua Milton Santa Cruz, S/N, Mangabeira I",
+   "phone": "(83) 3214-1061",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.17018,
+   "lng": -34.84361
+  },
+  {
+   "id": 2808951,
+   "name": "USF Integrada Matinha II e Paulo Afonso",
+   "type": "ubs",
+   "address": "Rua Frei Afonso, 91, Jaguaribe",
+   "phone": "(83) 3218-9838",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.13434,
+   "lng": -34.87418
+  },
+  {
+   "id": 3006980,
+   "name": "USF Integrada Mudança de Vida",
+   "type": "ubs",
+   "address": "Rua Joaquim Monteiro da Franca, S/N, Colinas do Sul",
+   "phone": "(83) 3218-9060",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.20377,
+   "lng": -34.87455
+  },
+  {
+   "id": 3446204,
+   "name": "USF Integrada Nova Aliança",
+   "type": "ubs",
+   "address": "Rua Nelly Pessoa de Lima, S/N, Mangabeira VI",
+   "phone": "(83) 3214-1079",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.18563,
+   "lng": -34.84666
+  },
+  {
+   "id": 2798522,
+   "name": "USF Integrada Nova Conquista",
+   "type": "ubs",
+   "address": "Rua Durval Coutinho, S/N, Alto do Mateus",
+   "phone": "(83) 3218-9251",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.14045,
+   "lng": -34.91245
+  },
+  {
+   "id": 2399210,
+   "name": "USF Integrada Nova Esperança",
+   "type": "ubs",
+   "address": "Rua Arlindo Bezerra Camboim, S/N, Mangabeira IV",
+   "phone": "(83) 3214-1067",
+   "hours": "Manhã, tarde e noite",
+   "lat": -7.16367,
+   "lng": -34.83612
+  },
+  {
+   "id": 3053431,
+   "name": "USF Integrada Nova União",
+   "type": "ubs",
+   "address": "Rua João Francisco Alves, S/N, Mangabeira",
+   "phone": "(83) 3214-1062",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.17834,
+   "lng": -34.84407
+  },
+  {
+   "id": 5566541,
+   "name": "USF Integrada Novo Geisel",
+   "type": "ubs",
+   "address": "Rua Geraldo Francisco dos Santos, 100, Gramame",
+   "phone": "(83) 99983-1931",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.19751,
+   "lng": -34.87434
+  },
+  {
+   "id": 3063321,
+   "name": "USF Integrada Padre Ibiapina",
+   "type": "ubs",
+   "address": "Rua Santa Maria, S/N, Bairro das Indústrias",
+   "phone": "(83) 3218-9101",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.17924,
+   "lng": -34.93206
+  },
+  {
+   "id": 3446247,
+   "name": "USF Integrada Paratibe",
+   "type": "ubs",
+   "address": "Rua Oscar Lopes Machado, 758, Paratibe",
+   "phone": "(83) 3237-1865",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.20717,
+   "lng": -34.83362
+  },
+  {
+   "id": 3063720,
+   "name": "USF Integrada Parque do Sol",
+   "type": "ubs",
+   "address": "Rua João Maria de Araújo, S/N, Valentina",
+   "phone": "(83) 3255-4538",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.21831,
+   "lng": -34.84623
+  },
+  {
+   "id": 2399407,
+   "name": "USF Integrada Qualidade de Vida",
+   "type": "ubs",
+   "address": "Rua Bom Jesus, S/N, Varjao",
+   "phone": "(83) 3218-9307",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.1448,
+   "lng": -34.87161
+  },
+  {
+   "id": 3446212,
+   "name": "USF Integrada Quatro Estações",
+   "type": "ubs",
+   "address": "Rua Jurema Teotonio da Silva, S/N, Mangabeira VII",
+   "phone": "(83) 3213-9493",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.16724,
+   "lng": -34.83057
+  },
+  {
+   "id": 2755947,
+   "name": "USF Integrada Róger",
+   "type": "ubs",
+   "address": "Rua Dezenove de Marco, S/N, Róger",
+   "phone": "(83) 3218-9846",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.10791,
+   "lng": -34.87852
+  },
+  {
+   "id": 2356678,
+   "name": "USF Integrada Rosa de Fatima",
+   "type": "ubs",
+   "address": "Rua Oscar Lopes Machado, S/N, Paratibe",
+   "phone": "(83) 3212-1247",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.20377,
+   "lng": -34.83421
+  },
+  {
+   "id": 2756161,
+   "name": "USF Integrada Santa Clara",
+   "type": "ubs",
+   "address": "Rua Nevinha Raposo, 53, Castelo Branco",
+   "phone": "(83) 3214-7126",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.13103,
+   "lng": -34.84939
+  },
+  {
+   "id": 3015963,
+   "name": "USF Integrada São José",
+   "type": "ubs",
+   "address": "Avenida Vigolvino Florentino Costa, S/N, Manaíra",
+   "phone": "(83) 3214-8257",
+   "hours": "Manhã, tarde e noite",
+   "lat": -7.10816,
+   "lng": -34.83791
+  },
+  {
+   "id": 3063291,
+   "name": "USF Integrada Saúde e Vida",
+   "type": "ubs",
+   "address": "Rua Dr Maurilio de Almeida, S/N, Esplanada",
+   "phone": "(83) 3218-9181",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.17652,
+   "lng": -34.88889
+  },
+  {
+   "id": 3006948,
+   "name": "USF Integrada Saúde para Todos",
+   "type": "ubs",
+   "address": "Avenida Marta da Luz, S/N, Bairro dos Novais",
+   "phone": "(83) 98617-6386",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.15753,
+   "lng": -34.90193
+  },
+  {
+   "id": 3280276,
+   "name": "USF Integrada Torre",
+   "type": "ubs",
+   "address": "Avenida Rui Barbosa, 367, Torre",
+   "phone": "(83) 3211-6776",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.12368,
+   "lng": -34.85906
+  },
+  {
+   "id": 2398931,
+   "name": "USF Integrada Unindo Vidas",
+   "type": "ubs",
+   "address": "Rua Murilo Buarque, S/N, Cristo Redentor",
+   "phone": "(83) 3218-9161",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.15755,
+   "lng": -34.88505
+  },
+  {
+   "id": 3446344,
+   "name": "USF Integrada Valentina",
+   "type": "ubs",
+   "address": "Rua Mariangela Lucena Peixoto, S/N, Valentina",
+   "phone": "(83) 3237-4846",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.20462,
+   "lng": -34.84876
+  },
+  {
+   "id": 2798638,
+   "name": "USF Integrada Varadouro",
+   "type": "ubs",
+   "address": "Rua São Mamede, 36, Centro",
+   "phone": "(83) 3218-9800",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.11588,
+   "lng": -34.88507
+  },
+  {
+   "id": 3063313,
+   "name": "USF Integrada Verde Vida",
+   "type": "ubs",
+   "address": "Rua Cidade de Belem, S/N, Mumbaba",
+   "phone": "(83) 3218-9706",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.17704,
+   "lng": -34.92793
+  },
+  {
+   "id": 3006751,
+   "name": "USF Integrada Vieira Diniz",
+   "type": "ubs",
+   "address": "Rua Maria José Miranda do Amaral, S/N, Jardim Veneza",
+   "phone": null,
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.16362,
+   "lng": -34.90936
+  },
+  {
+   "id": 3063437,
+   "name": "USF Integrada Vila Saúde",
+   "type": "ubs",
+   "address": "Rua Engenheiro Sérgio Rubens de Albuquerque, S/N, Cristo",
+   "phone": "(83) 3218-9297",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.1539,
+   "lng": -34.88346
+  },
+  {
+   "id": 4969502,
+   "name": "USF Integrada Vista Alegre",
+   "type": "ubs",
+   "address": "Rua Professora Daura Alcides de Almeida, 104, Colinas do Sul",
+   "phone": "(83) 3213-7598",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.20909,
+   "lng": -34.87031
+  },
+  {
+   "id": 2756145,
+   "name": "USF Integrada Viver Bem",
+   "type": "ubs",
+   "address": "Rua Maria Dias de Oliveira, S/N, Treze de Maio",
+   "phone": null,
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.10773,
+   "lng": -34.86796
+  },
+  {
+   "id": 3006182,
+   "name": "USF Ipês",
+   "type": "ubs",
+   "address": "Rua Geraldo Fagundes de Araújo, S/N, Ipês",
+   "phone": null,
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.09964,
+   "lng": -34.85377
+  },
+  {
+   "id": 2399326,
+   "name": "USF Jardim Miramar I",
+   "type": "ubs",
+   "address": "Rua Macrina Barbosa de Abreu, 95, Miramar",
+   "phone": "(83) 3214-8907",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.12355,
+   "lng": -34.83559
+  },
+  {
+   "id": 2798581,
+   "name": "USF José Américo I",
+   "type": "ubs",
+   "address": "Rua Leila Diniz, S/N, José Américo",
+   "phone": "(83) 3218-9176",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.16724,
+   "lng": -34.85481
+  },
+  {
+   "id": 3446190,
+   "name": "USF Mandacaru IX",
+   "type": "ubs",
+   "address": "Avenida General Osorio, 280, Centro",
+   "phone": "(83) 3218-9800",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.12248,
+   "lng": -34.88513
+  },
+  {
+   "id": 3006220,
+   "name": "USF Mandacaru VII",
+   "type": "ubs",
+   "address": "Rua José Augusto Sabadele, 330, Mandacaru",
+   "phone": null,
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.10581,
+   "lng": -34.86114
+  },
+  {
+   "id": 3025136,
+   "name": "USF Mandacaru VIII",
+   "type": "ubs",
+   "address": "Avenida Iaia Paiva, 335, Mandacaru",
+   "phone": "(83) 3211-6765",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.104,
+   "lng": -34.86084
+  },
+  {
+   "id": 2756005,
+   "name": "USF Maria de Nazaré",
+   "type": "ubs",
+   "address": "Rua Tenente Esdras Jorge de Carvalho, 32, Funcionários II",
+   "phone": "(83) 3218-9204",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.18357,
+   "lng": -34.88657
+  },
+  {
+   "id": 7798741,
+   "name": "USF Matinha I",
+   "type": "ubs",
+   "address": "Avenida Maximiano Machado, 540, Jaguaribe",
+   "phone": null,
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.12851,
+   "lng": -34.88076
+  },
+  {
+   "id": 7305400,
+   "name": "USF Mumbaba",
+   "type": "ubs",
+   "address": "Rua Agricultor Severino Evaristo de Souza, 100, Sítio Mumbaba",
+   "phone": "(83) 3218-9282",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.1844,
+   "lng": -34.91046
+  },
+  {
+   "id": 2357135,
+   "name": "USF Padre Hildon Bandeira",
+   "type": "ubs",
+   "address": "Rua Severino Procopio, S/N, Torre",
+   "phone": "(83) 3214-7141",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.12793,
+   "lng": -34.85595
+  },
+  {
+   "id": 2343142,
+   "name": "USF Penha",
+   "type": "ubs",
+   "address": "Rua Praça Oswaldo Pessoa, S/N, Penha",
+   "phone": "(83) 3251-1224",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.16526,
+   "lng": -34.79892
+  },
+  {
+   "id": 2756021,
+   "name": "USF Rangel I",
+   "type": "ubs",
+   "address": "Rua Napoleao Laureano, 65, Rangel",
+   "phone": "(83) 3218-9118",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.14739,
+   "lng": -34.8758
+  },
+  {
+   "id": 2809001,
+   "name": "USF Rangel VII",
+   "type": "ubs",
+   "address": "Rua Arnaldo Costa, 301, Cristo",
+   "phone": "(83) 3214-2888",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.15691,
+   "lng": -34.87095
+  },
+  {
+   "id": 2357240,
+   "name": "USF Riacho Doce Marconaria",
+   "type": "ubs",
+   "address": "Rua Ranieri Mazilli, 2530, Cristo",
+   "phone": "(83) 3218-9164",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.16783,
+   "lng": -34.86571
+  },
+  {
+   "id": 3019497,
+   "name": "USF Róger III",
+   "type": "ubs",
+   "address": "Rua Dezenove de Marco, S/N, Róger",
+   "phone": "(83) 3218-9846",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.10791,
+   "lng": -34.87852
+  },
+  {
+   "id": 2756188,
+   "name": "USF São Rafael",
+   "type": "ubs",
+   "address": "Arquivista Jonathas Careca, 74, Castelo Branco",
+   "phone": null,
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.13155,
+   "lng": -34.85241
+  },
+  {
+   "id": 3324621,
+   "name": "USF Saúde em Ação",
+   "type": "ubs",
+   "address": "Rua Olívio de Moraes Magalhães, S/N, Geisel",
+   "phone": "(83) 3218-9419",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.18376,
+   "lng": -34.86421
+  },
+  {
+   "id": 3011828,
+   "name": "USF Tambiá",
+   "type": "ubs",
+   "address": "Rua Vicente Jardim, 176, Tambiá",
+   "phone": null,
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.11532,
+   "lng": -34.87213
+  },
+  {
+   "id": 2357194,
+   "name": "USF Timbó I",
+   "type": "ubs",
+   "address": "Rua Goncalo Souza Pontes, 127, Bancários",
+   "phone": "(83) 3218-9715",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.14897,
+   "lng": -34.82891
+  },
+  {
+   "id": 3063739,
+   "name": "USF Timbó II",
+   "type": "ubs",
+   "address": "Rua Nossa Senhora de Fatima, S/N, Timbó",
+   "phone": "(83) 3218-9716",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.14798,
+   "lng": -34.829
+  },
+  {
+   "id": 3009122,
+   "name": "USF Tito Silva",
+   "type": "ubs",
+   "address": "Rua Olívio Travassos de Medeiros, 590, Miramar",
+   "phone": "(83) 3214-7140",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.12125,
+   "lng": -34.83447
+  },
+  {
+   "id": 3280268,
+   "name": "USF Torre I",
+   "type": "ubs",
+   "address": "Rua José Severino Massa Spinelli, 835, Torre",
+   "phone": "(83) 3211-6071",
+   "hours": "Manhã e tarde, de segunda a sexta",
+   "lat": -7.13045,
+   "lng": -34.85859
+  }
+ ]
+}

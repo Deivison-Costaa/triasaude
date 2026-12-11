@@ -1,7 +1,11 @@
 import type { UIMessage } from 'ai'
 
 /**
- * Motor de triagem determinístico e stateless usado pelo demo de chat.
+ * Motor de triagem determinístico e stateless. Tem dois papéis no chat:
+ *
+ * 1. `detectEmergency`: roda ANTES da IA em toda mensagem. Emergências recebem
+ *    orientação imediata, sem esperar (nem depender de) uma resposta do Gemini.
+ * 2. `runTriage`: plano B completo, quando a IA está indisponível.
  *
  * Não há chamada a LLM: a cada requisição, `runTriage` recebe o histórico
  * completo de mensagens e recalcula do zero em que "estágio" da conversa o
@@ -17,6 +21,8 @@ export type UrgencyPayload = {
   title: string
   advice: string[]
   facility: 'casa' | 'ubs' | 'upa'
+  /** Telefone de emergência a oferecer no cartão. */
+  phone?: '192' | '188'
 }
 
 export type TriageResult = {
@@ -41,8 +47,37 @@ function textOf(message: UIMessage): string {
     .trim()
 }
 
-function matchesAny(text: string, patterns: string[]): boolean {
-  return patterns.some((pattern) => text.includes(pattern))
+// ---------------------------------------------------------------------------
+// Negação — "sem falta de ar" não é "falta de ar".
+//
+// A regra é estreita de propósito: só considera negado quando, entre a palavra
+// de negação e o sintoma, há apenas verbos de ligação ou uma lista de sintomas
+// com "ou". Qualquer outra coisa ("a dor não passa e sinto falta de ar") conta
+// como sintoma presente — na dúvida, é melhor alertar.
+// ---------------------------------------------------------------------------
+
+const LINKING =
+  '(?:tenho|tive|tem|teve|sinto|sente|senti|sentindo|estou|esta|com|ha|houve|nenhum|nenhuma|qualquer|mais|de|muita|muito)'
+const SYMPTOM_WORD =
+  '(?:febre|vomitos?|dor|dores|no|na|de|peito|falta|ar|tontura|sangramentos?|rigidez|pescoco|tosse|desmaios?|manchas?|coriza|enjoo|nauseas?|calafrios?|cabeca|corpo|barriga|aperto)'
+const NEGATED_BEFORE = new RegExp(
+  `\\b(?:nao|sem|nem|nunca)\\s+(?:${LINKING}\\s+)*(?:(?:${SYMPTOM_WORD}\\s+)+ou\\s+)*$`,
+)
+
+/** O padrão aparece no texto (já normalizado) sem estar negado? */
+function has(text: string, pattern: RegExp): boolean {
+  for (const match of text.matchAll(new RegExp(pattern.source, 'g'))) {
+    if (!NEGATED_BEFORE.test(text.slice(0, match.index))) return true
+  }
+  return false
+}
+
+/** Maior temperatura corporal citada, ignorando idades, durações e pesos. */
+function highestTemperature(text: string): number {
+  const found = text.matchAll(
+    /\b(3[4-9]|4[0-2])(?:[.,](\d))?\b(?!\s*(?:anos?|dias?|horas?|meses|semanas?|minutos?|min\b|kg|quilos?))/g,
+  )
+  return Math.max(0, ...[...found].map((m) => Number(`${m[1]}.${m[2] ?? 0}`)))
 }
 
 function bulletList(items: string[]): string {
@@ -54,20 +89,45 @@ function bulletList(items: string[]): string {
 // interrompe o fluxo normal e força uma resposta de nível 3 imediata.
 // ---------------------------------------------------------------------------
 
-const SUICIDE_FLAGS = ['suicid', 'me machucar']
+// Aqui a negação NÃO é considerada: "não vou me matar" já pede acolhimento.
+const SUICIDE_FLAGS =
+  /suicid|me (?:machucar|matar|mato)\b|(?:tirar|acabar com) (?:a )?minha (?:propria )?vida|nao (?:quero|aguento) (?:mais )?viver|(?:quero|queria|vontade de|penso em|pensando em) morrer|(?:queria|quero) estar mort|eu nao existisse/
 
-const RED_FLAGS = [
-  'dor no peito',
-  'aperto no peito',
-  'falta de ar',
-  'nao consigo respirar',
-  'desmai',
-  'avc',
-  'boca torta',
-  'fraqueza de um lado',
-  'sangramento intenso',
-  'convuls',
+const RED_FLAGS: RegExp[] = [
+  // Coração e respiração
+  /\b(?:dor|dores|aperto|pressao|pontadas?)\b[^.,;!?\n]{0,20}\bno peito/,
+  /falta de ar/,
+  /nao (?:consigo|consegue|estou conseguindo|esta conseguindo) respirar(?! pelo nariz)/,
+  /dificuldade (?:para|pra|de|em) respirar(?! pelo nariz)/,
+  // Consciência
+  /desmai|desacordad|inconsciente|perde[ur]? a consciencia/,
+  /convuls/,
+  // AVC
+  /\bavc\b|(?:boca|rosto) tort[ao]/,
+  /fala (?:esta |ficou )?(?:enrolada|arrastada|embolada)/,
+  /(?:fraqueza|forca|dormencia|dormente|formigamento)[^.,;!?\n]{0,15}\bum (?:dos )?lado/,
+  /pior dor de cabeca da (?:minha )?vida/,
+  // Sangramento
+  /sangramento (?:muito )?(?:intenso|forte)|sangrando muito|hemorragia/,
+  /(?:vomit\w*|tossindo) (?:com )?sangue/,
+  // Alergia grave
+  /garganta (?:esta |ta )?fecha/,
+  /(?:labios?|lingua) (?:\w+ )?(?:inch|rox)/,
+  // Intoxicação
+  /overdose|envenen/,
+  /tom(?:ei|ou) (?:muitos?|varios|todos os|um monte de) (?:remedio|comprimido|medicamento)/,
 ]
+
+/**
+ * Procura sinais de emergência numa mensagem do usuário. Devolve a resposta
+ * pronta (texto + cartão de nível 3) ou `null` se não houver sinal.
+ */
+export function detectEmergency(message: string): TriageResult | null {
+  const text = normalize(message)
+  if (SUICIDE_FLAGS.test(text)) return buildSuicideResponse()
+  if (RED_FLAGS.some((flag) => has(text, flag))) return buildRedFlagResponse()
+  return null
+}
 
 function buildRedFlagResponse(): TriageResult {
   const advice = [
@@ -91,6 +151,7 @@ function buildRedFlagResponse(): TriageResult {
       title: 'Emergência — procure ajuda agora',
       advice,
       facility: 'upa',
+      phone: '192',
     },
   }
 }
@@ -116,6 +177,7 @@ function buildSuicideResponse(): TriageResult {
       title: 'Você não está sozinho(a)',
       advice,
       facility: 'upa',
+      phone: '188',
     },
   }
 }
@@ -128,7 +190,6 @@ type TopicId =
   | 'febre'
   | 'garganta'
   | 'tosse'
-  | 'peito'
   | 'barriga'
   | 'crianca'
   | 'dengue'
@@ -138,8 +199,6 @@ type Topic = {
   id: TopicId
   label: string
   keywords: RegExp
-  /** Tópicos "instant" pulam a fase de perguntas e vão direto ao veredito. */
-  instant?: boolean
   followUps: string[]
   classify: (text: string) => UrgencyLevel
   extraAdvice: Partial<Record<UrgencyLevel, string[]>>
@@ -156,8 +215,8 @@ const TOPICS: Record<TopicId, Topic> = {
       'Sente rigidez no pescoço, vômitos ou muita sensibilidade à luz?',
     ],
     classify: (t) => {
-      if (/rigidez|vomito|39|40/.test(t)) return 3
-      if (/3 dias|semana|piorando|muito forte/.test(t)) return 2
+      if (has(t, /rigidez|vomit/) || highestTemperature(t) >= 39) return 3
+      if (has(t, /3 dias|semana|piorando|muito forte/)) return 2
       return 1
     },
     extraAdvice: {
@@ -175,33 +234,20 @@ const TOPICS: Record<TopicId, Topic> = {
       'Notou placas brancas, pus ou manchas na garganta?',
       'Está com febre alta ou muita dificuldade para engolir?',
     ],
-    classify: (t) => (/placas|pus|febre alta|nao consigo engolir/.test(t) ? 2 : 1),
+    classify: (t) => (has(t, /placas|\bpus\b|febre alta|nao consigo engolir/) ? 2 : 1),
     extraAdvice: {},
   },
   tosse: {
     id: 'tosse',
     label: 'tosse, coriza ou sintomas gripais',
-    keywords: /tosse|coriza|gripe|resfriado|nariz/,
+    keywords: /tosse|coriza|gripe|resfriado|nariz|chiado/,
     followUps: [
       'Há quantos dias você está com esses sintomas?',
       'A tosse vem acompanhada de falta de ar ou chiado no peito?',
       'Está com febre junto com a tosse?',
     ],
-    classify: (t) => (/falta de ar|chiado|mais de uma semana/.test(t) ? 2 : 1),
+    classify: (t) => (has(t, /chiado|mais de uma semana/) ? 2 : 1),
     extraAdvice: {},
-  },
-  peito: {
-    id: 'peito',
-    label: 'dor ou desconforto no peito',
-    keywords: /peito/,
-    instant: true,
-    followUps: [],
-    classify: () => 3,
-    extraAdvice: {
-      3: [
-        'Qualquer dor ou aperto no peito deve ser avaliado imediatamente, mesmo que pareça leve.',
-      ],
-    },
   },
   barriga: {
     id: 'barriga',
@@ -213,8 +259,8 @@ const TOPICS: Record<TopicId, Topic> = {
       'Você notou vômito com sangue ou fezes muito escuras?',
     ],
     classify: (t) => {
-      if (/lado direito|forte|vomito com sangue/.test(t)) return 3
-      if (/2 dias|piorando/.test(t)) return 2
+      if (has(t, /lado direito|forte|fezes (?:muito )?(?:escuras|pretas)/)) return 3
+      if (has(t, /2 dias|piorando/)) return 2
       return 1
     },
     extraAdvice: {
@@ -232,7 +278,13 @@ const TOPICS: Record<TopicId, Topic> = {
       'Ela está com febre alta, muito parada/sonolenta ou recusando mamar ou comer?',
       'Você notou a criança "molinha", sem reagir como de costume?',
     ],
-    classify: (t) => (/febre alta|nao esta mamando|molinho/.test(t) ? 3 : 2),
+    classify: (t) =>
+      has(
+        t,
+        /febre alta|molinh[ao]|sem reagir|nao reage|sonolent|prostrad|muito (?:parad|quiet)|nao (?:quer|esta) (?:mamar|mamando|comer|comendo)|recus\w+ (?:a )?(?:mamar|comer)/,
+      ) || highestTemperature(t) >= 39
+        ? 3
+        : 2,
     extraAdvice: {
       2: [
         'Crianças pequenas podem piorar rápido — não hesite em buscar ajuda se algo mudar.',
@@ -252,7 +304,7 @@ const TOPICS: Record<TopicId, Topic> = {
       'Sente dor abdominal forte, vômitos persistentes ou tontura ao levantar?',
     ],
     classify: (t) =>
-      /sangramento|vomito persistente|tontura|dor abdominal forte/.test(t) ? 3 : 2,
+      has(t, /sangr|vomitos? persistentes?|tontura|dor abdominal forte/) ? 3 : 2,
     extraAdvice: {
       2: [
         'Beba bastante líquido e evite anti-inflamatórios ou AAS; prefira paracetamol.',
@@ -272,7 +324,7 @@ const TOPICS: Record<TopicId, Topic> = {
       'Isso tem afetado seu sono, apetite ou suas atividades do dia a dia?',
       'Você tem um profissional ou alguém de confiança com quem pode conversar sobre isso?',
     ],
-    classify: (t) => (/toda hora|todos os dias|piorando|nao consigo/.test(t) ? 2 : 1),
+    classify: (t) => (has(t, /toda hora|todos os dias|piorando|nao consigo/) ? 2 : 1),
     extraAdvice: {
       1: [
         'Se quiser conversar com alguém agora, o CVV atende de graça pelo 188, 24h por dia.',
@@ -284,12 +336,11 @@ const TOPICS: Record<TopicId, Topic> = {
   },
 }
 
-// Ordem de detecção: "criança/bebê" e "peito" são sinais fortes e devem ser
-// checados antes dos tópicos de sintoma genéricos (ex.: "meu filho com tosse"
-// deve cair em `crianca`, não em `tosse`).
+// Ordem de detecção: "criança/bebê" é um sinal forte e deve ser checado antes
+// dos tópicos de sintoma genéricos (ex.: "meu filho com tosse" deve cair em
+// `crianca`, não em `tosse`).
 const DETECTION_ORDER: TopicId[] = [
   'crianca',
-  'peito',
   'febre',
   'garganta',
   'tosse',
@@ -356,6 +407,12 @@ function baseAdvice(level: UrgencyLevel): string[] {
   ]
 }
 
+/** Cartão de urgência de um nível; sem `advice`, usa as orientações gerais. */
+export function urgencyForLevel(level: UrgencyLevel, advice = baseAdvice(level)): UrgencyPayload {
+  const { title, facility } = LEVEL_META[level]
+  return { level, title, advice, facility, ...(level === 3 && { phone: '192' as const }) }
+}
+
 function adviceFor(topic: Topic, level: UrgencyLevel): string[] {
   return [...baseAdvice(level), ...(topic.extraAdvice[level] ?? [])]
 }
@@ -400,12 +457,7 @@ function buildFinalAssessment(topic: Topic, level: UrgencyLevel): TriageResult {
 
   return {
     text: lines.join('\n'),
-    urgency: {
-      level,
-      title: meta.title,
-      advice,
-      facility: meta.facility,
-    },
+    urgency: urgencyForLevel(level, advice),
   }
 }
 
@@ -433,11 +485,10 @@ export function runTriage(messages: UIMessage[]): TriageResult {
   if (userTexts.length === 0) return buildFallback()
 
   const normalizedTexts = userTexts.map(normalize)
-  const last = normalizedTexts[normalizedTexts.length - 1]
 
   // Sinais de alerta valem em qualquer turno e têm prioridade máxima.
-  if (matchesAny(last, SUICIDE_FLAGS)) return buildSuicideResponse()
-  if (matchesAny(last, RED_FLAGS)) return buildRedFlagResponse()
+  const emergency = detectEmergency(userTexts[userTexts.length - 1])
+  if (emergency) return emergency
 
   // Encontra o "início" do tópico atual: a primeira mensagem do usuário que
   // reconhece um tópico. Se, depois de uma triagem já concluída (estágio >= 2
@@ -462,10 +513,6 @@ export function runTriage(messages: UIMessage[]): TriageResult {
   }
 
   if (anchor === -1 || !topic) return buildFallback()
-
-  if (topic.instant) {
-    return buildFinalAssessment(topic, topic.classify(normalizedTexts[anchor]))
-  }
 
   const stage = normalizedTexts.length - anchor
 

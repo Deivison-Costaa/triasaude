@@ -123,7 +123,7 @@ export function FooterCta() {
               <p className="text-sm leading-relaxed text-muted-foreground">
                 As informações desta plataforma têm caráter educativo. Em caso
                 de emergência, procure imediatamente um serviço de saúde.
-                Projeto acadêmico com dados de demonstração.
+                Projeto acadêmico de extensão da UFPB.
               </p>
             </RevealItem>
           </RevealGroup>

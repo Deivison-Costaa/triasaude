@@ -6,6 +6,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { RevealGroup, RevealItem } from '@/components/motion/reveal'
 import { CountUp } from '@/components/motion/count-up'
+import { FACILITIES } from '@/lib/facilities'
 import { HeroVisual } from '@/components/home/hero-visual'
 
 export function Hero() {
@@ -76,7 +77,7 @@ export function Hero() {
           <RevealItem className="mt-2 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
             <span className="flex items-center gap-2">
               <ShieldCheck className="size-4 text-primary" />
-              Privado e seguro
+              Sem cadastro
             </span>
             <span className="flex items-center gap-2">
               <Clock className="size-4 text-primary" />
@@ -84,7 +85,7 @@ export function Hero() {
             </span>
             <span className="flex items-center gap-2">
               <Stethoscope className="size-4 text-primary" />
-              Baseado em boas práticas
+              Projeto de extensão da UFPB
             </span>
           </RevealItem>
         </div>
@@ -99,10 +100,10 @@ export function Hero() {
         <RevealGroup className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-6 sm:px-6 md:grid-cols-4">
           <RevealItem className="flex flex-col gap-1">
             <span className="text-glow-number text-2xl font-bold text-primary">
-              <CountUp value={120} prefix="+" />
+              <CountUp value={FACILITIES.length} />
             </span>
             <span className="text-sm text-muted-foreground">
-              Sintomas mapeados
+              Unidades públicas no mapa
             </span>
           </RevealItem>
           <RevealItem className="flex flex-col gap-1">

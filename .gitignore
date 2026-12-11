@@ -17,3 +17,6 @@ node_modules
 .env
 .vercel
 .env*
+
+# Saída do Playwright MCP
+.playwright-mcp/

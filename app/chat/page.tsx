@@ -152,8 +152,8 @@ export default function ChatPage() {
 
           {error && (
             <div className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
-              Ocorreu um erro ao falar com o assistente. Tente novamente em
-              instantes.
+              Não foi possível falar com o assistente. Verifique sua conexão e
+              tente de novo. Se for urgente, ligue 192.
             </div>
           )}
 
@@ -173,8 +173,8 @@ export default function ChatPage() {
             placeholder="Descreva o que você está sentindo..."
           />
           <p className="mt-2 text-center text-xs text-muted-foreground">
-            Orientação inicial e educativa. Não substitui avaliação médica. Em
-            emergências, ligue 192.
+            Orientação inicial, feita por IA (Google Gemini). Não substitui
+            avaliação médica. Não informe nome ou CPF. Em emergências, ligue 192.
           </p>
         </div>
       </div>

@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { House, Building2, Siren, ArrowUpRight } from 'lucide-react'
+import { House, Building2, Siren, ArrowUpRight, Phone } from 'lucide-react'
 import { motion, useReducedMotion, type Variants } from 'motion/react'
 import { DUR, EASE_OUT, STAGGER } from '@/lib/motion'
 import { cn } from '@/lib/utils'
@@ -58,7 +58,8 @@ export function UrgencyCard({ urgency }: { urgency: UrgencyPayload }) {
   return (
     <div
       className={cn(
-        'relative mt-1 overflow-hidden rounded-2xl border-l-4 p-4 sm:p-5',
+        // `isolate`: sem ele o fundo colorido (-z-10) fica atrás do fundo da página.
+        'relative isolate mt-1 overflow-hidden rounded-2xl border-l-4 p-4 sm:p-5',
         style.border,
       )}
     >
@@ -101,16 +102,29 @@ export function UrgencyCard({ urgency }: { urgency: UrgencyPayload }) {
             ))}
           </motion.ul>
 
-          <Link
-            href="/#mapa"
-            className={cn(
-              'group mt-3 inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline',
-              style.accent,
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+            {urgency.phone && (
+              <a
+                href={`tel:${urgency.phone}`}
+                className="inline-flex items-center gap-2 rounded-full bg-level-3 px-4 py-2 text-sm font-semibold text-white dark:text-black"
+              >
+                <Phone className="size-4" aria-hidden />
+                Ligar {urgency.phone} {urgency.phone === '192' ? '(SAMU)' : '(CVV)'}
+              </a>
             )}
-          >
-            Ver unidades no mapa
-            <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
+            {urgency.facility !== 'casa' && (
+              <Link
+                href={urgency.facility === 'upa' ? '/?unidades=emergencia#mapa' : '/?unidades=ubs,policlinica#mapa'}
+                className={cn(
+                  'group inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline',
+                  style.accent,
+                )}
+              >
+                Ver unidades no mapa
+                <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            )}
+          </div>
         </div>
       </div>
     </div>

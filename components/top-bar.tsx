@@ -81,9 +81,10 @@ export function TopBar() {
             size="sm"
             nativeButton={false}
             render={
-              <Link href="/chat">
+              <Link href="/chat" aria-label="Iniciar triagem">
                 <Stethoscope className="size-4" />
-                Iniciar triagem
+                {/* Em celulares estreitos o texto estourava a largura da tela. */}
+                <span className="hidden min-[430px]:inline">Iniciar triagem</span>
               </Link>
             }
           />

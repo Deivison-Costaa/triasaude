@@ -1,7 +1,11 @@
+# pnpm 11 usa `allowBuilds` e aborta se um pacote com script de build ficar sem
+# decisão. As chaves antigas continuam aqui para quem usa pnpm 9/10 (ex.: Vercel).
+allowBuilds:
+  msw: false
+  sharp: true
 onlyBuiltDependencies:
   - sharp
 ignoredBuiltDependencies:
   - msw
 overrides:
   hono: 4.12.25
-

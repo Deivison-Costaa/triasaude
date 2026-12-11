@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   title: 'TriaSaúde — Triagem médica inteligente',
   description:
     'Plataforma de triagem médica com assistente inteligente, informações de saúde, campanhas de prevenção e mapa de unidades de saúde próximas.',
-  generator: 'v0.app',
+  icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
 }
 
 export const viewport: Viewport = {

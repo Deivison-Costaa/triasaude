@@ -44,7 +44,7 @@ O TriaSaúde foi construído sob uma arquitetura web de última geração, garan
 - **Framework Principal:** Next.js 16 (App Router) & React 19.
 - **Linguagem:** TypeScript com tipagem estrita para maior segurança do código.
 - **Estilização e Design:** Tailwind CSS v4, Lucide Icons para iconografia médica e Motion para animações de interface.
-- **Processamento de Linguagem Natural (IA):** Integração com o modelo **Google Gemini 3.5 Flash** através da biblioteca `@ai-sdk/google` (Vercel AI SDK).
+- **Processamento de Linguagem Natural (IA):** modelos **Google Gemini 3.5 Flash-Lite** e **3.5 Flash** (um assume se o outro falhar) através da biblioteca `@ai-sdk/google` (Vercel AI SDK); sem IA, responde o motor local de regras.
 - **Geo-processamento:** Mapeamento interativo com Leaflet e React-Leaflet.
 - **Acessibilidade:** Integração com o componente VLibras para interpretação em Língua Brasileira de Sinais.
 
@@ -72,7 +72,7 @@ O chatbot **TriaSaúde** adota uma postura empática, realizando perguntas direc
                        │
                        ▼
           [Assistente Virtual TriaSaúde]
-        (Gemini 3.5 Flash / Engine Fallback)
+   (alerta de emergência → Gemini → motor local)
                        │
         ┌──────────────┼──────────────┐
         ▼              ▼              ▼
@@ -85,7 +85,7 @@ O chatbot **TriaSaúde** adota uma postura empática, realizando perguntas direc
    - *Conduta:* Orientações de descanso, ingestão hídrica e monitoramento dos sintomas por 24h a 48h, indicando sinais de alerta que exigem reavaliação.
 
 2. 🟡 **Nível 2 — Procure UBS ou Clínica:** 
-   - *Indicação:* Sintomas moderados ou que persistem por vários dias (ex: tossem persistente, febre baixa contínua, dor articular moderada, suspeita de infecção urinária leve).
+   - *Indicação:* Sintomas moderados ou que persistem por vários dias (ex: tosse persistente, febre baixa contínua, dor articular moderada, suspeita de infecção urinária leve).
    - *Conduta:* Recomendação de agendamento ou comparecimento a uma Unidade Básica de Saúde (UBS) ou clínica ambulatorial para consulta médica.
 
 3. 🔴 **Nível 3 — Emergência Médica (Pronto-Socorro / SAMU 192):** 
@@ -123,10 +123,10 @@ A seção de dados de saúde utiliza componentes animados (`CountUp`) para apres
    - *Detalhe:* Atende a mais de **190 milhões de pessoas em 4.206 municípios**, prestando socorro ágil pré-hospitalar.
    - *Fonte:* Ministério da Saúde, 2024/2025.
 
-5. **Estimativa de Incidência Oncológica (704 mil casos/ano):**
-   - *Dado:* Estimativa de **704 mil novos casos de câncer por ano** no Brasil para o triênio 2023–2025.
+5. **Estimativa de Incidência Oncológica (781 mil casos/ano):**
+   - *Dado:* Estimativa de **781 mil novos casos de câncer por ano** no Brasil para o triênio 2026–2028.
    - *Detalhe:* Reforça a importância crucial da prevenção primária e dos exames de rastreamento periódico.
-   - *Fonte:* Instituto Nacional de Câncer (INCA), 2023-2025.
+   - *Fonte:* Instituto Nacional de Câncer (INCA), estimativa 2026-2028.
 
 6. **Diagnóstico Precoce no Câncer de Mama (95% de Cura):**
    - *Dado:* Quando o câncer de mama é diagnosticado em suas fases iniciais, a chance de cura chega a **95%**.
@@ -192,7 +192,7 @@ O site dedica um espaço de destaque a cinco grandes campanhas permanentes e saz
 │ 🦟 Arboviroses│ Combate ao Aedes aegypti      │ 75% criadouros em casas │
 │ 🎀 Outubro/Nov│ Câncer de Mama e Próstata     │ 95% cura precoce        │
 │ 🤝 Set. Amarelo│ Saúde Mental e Prevenção 188 │ 2 mi atendimentos/ano   │
-│ ☀️ Dez. Laranja│ Prevenção ao Câncer de Pele  │ 31,3% dos cânceres no BR│
+│ ☀️ Dez. Laranja│ Prevenção ao Câncer de Pele  │ 263 mil casos por ano   │
 └───────────────┴───────────────────────────────┴─────────────────────────┘
 ```
 
@@ -205,7 +205,7 @@ O site dedica um espaço de destaque a cinco grandes campanhas permanentes e saz
    - *Dado Relevante:* Cerca de **75% dos focos do mosquito Aedes aegypti encontram-se dentro das residências**. Uma inspeção semanal de 10 minutos é suficiente para interromper o ciclo de reprodução do vetor.
 
 3. 🎀 **Outubro Rosa & Novembro Azul (Rastreamento Oncológico):**
-   - *Foco:* Conscientização sobre a saúde da mulher e do homem, incentivando a realização de mamografia a partir dos 50 anos pelo SUS e exames urológicos.
+   - *Foco:* Conscientização sobre a saúde da mulher e do homem, incentivando a mamografia pelo SUS (rotina dos 50 aos 74 anos, a cada dois anos; dos 40 aos 49, em conversa com a equipe de saúde) e exames urológicos.
    - *Dado Relevante:* O câncer de mama é o tumor maligno mais incidente entre as mulheres no Brasil; contudo, o diagnóstico em estágio inicial garante **95% de chance de cura**.
 
 4. 🤝 **Setembro Amarelo & Apoio Emocional (CVV 188):**
@@ -214,16 +214,17 @@ O site dedica um espaço de destaque a cinco grandes campanhas permanentes e saz
 
 5. ☀️ **Dezembro Laranja (Proteção Solar e Câncer de Pele):**
    - *Foco:* Orientação sobre proteção contra a radiação ultravioleta (UV), recomendando uso de protetor solar FPS 30+ e prevenção de exposição solar entre 10h e 16h.
-   - *Dado Relevante:* O câncer de pele não melanoma representa **31,3% de todos os casos de câncer diagnosticados no país**, sendo o tipo de maior prevalência nacional.
+   - *Dado Relevante:* O câncer de pele não melanoma é o mais frequente do país, com cerca de **263 mil casos por ano** (INCA, estimativa 2026-2028).
 
 ---
 
 ### 5.6 Mapeamento Geográfico e Localização de Serviços (`HealthMap`)
 O portal integra um mapa interativo desenvolvido com a biblioteca **Leaflet**, permitindo a visualização espacial de pontos de atendimento de saúde:
 
-- **Categorização de Unidades:** Marcação diferenciada para Unidades Básicas de Saúde (UBS), Unidades de Pronto Atendimento (UPA 24h) e Hospitais de Emergência.
-- **Detalhamento do Ponto:** Ao clicar no marcador, o usuário visualiza o nome da unidade, endereço, tipos de serviços prestados e canal de contato.
-- **Navegação Intuitiva:** Recursos de zoom, deslocamento e centralização geográfica para facilitar o planejamento do deslocamento do usuário.
+- **Fonte oficial:** 126 unidades públicas de João Pessoa, do CNES (Ministério da Saúde). Para atualizar: `node scripts/atualizar-unidades.mjs`.
+- **Categorias:** emergência 24h, hospital de referência, policlínica, CAPS e unidade básica (USF).
+- **Mais próximas de mim:** ordena as unidades pela distância, com a localização usada só no navegador, e traça a rota.
+- **Busca** por nome ou bairro.
 
 ---
 
@@ -233,7 +234,32 @@ O portal integra um mapa interativo desenvolvido com a biblioteca **Leaflet**, p
 
 - **Proposta de Extensão:** Conectar o conhecimento científico e tecnológico produzido na universidade com as demandas reais da sociedade e do SUS.
 - **Comunidade Atendida:** Foco na orientação dos moradores de João Pessoa - PB e região metropolitana, auxiliando a população a compreender a rede assistencial e reduzindo barreiras de acesso à saúde.
-- **Equipe de Desenvolvimento:** Projeto liderado pelo desenvolvedor Deivison Costa e equipe de estudantes/pesquisadores da UFPB.
+- **Disciplina:** UCE – Projeto Integrado III (DINF00060), 2026.2, Prof. Vitor Meneghetti Ugulino de Araújo.
+- **Equipe (UCE III):** Deivison Costa, Giancarlo Cavalcante, Herlan Lima e John Victor.
+- **Origem:** a primeira versão foi feita na UCE II (2026.1), com a participação também de Bruno Almeida dos Santos e Flávio Mesquita Marinho. O repositório daquela versão é [triagem-medica-com-chatbot](https://github.com/Deivison-Costaa/triagem-medica-com-chatbot).
+
+---
+
+### 6.1 Evolução na UCE III (2026.2)
+
+O projeto nasceu na UCE II (2026.1). Na UCE III ele foi auditado, corrigido e ampliado:
+
+- **Segurança:** sinais de emergência e de sofrimento psíquico são reconhecidos na hora, antes e independentemente da IA (`detectEmergency`, em `lib/triage-engine.ts`).
+- **Disponibilidade:** se um modelo do Gemini falha, demora ou estoura a cota, outro assume; por último, o motor local (`lib/chat-response.ts`).
+- **Mapa:** de 15 para 126 unidades, com dados oficiais do CNES, distância e rota.
+- **Privacidade:** o site informa que as mensagens vão para a IA do Google e permite apagar os dados salvos.
+- **Qualidade:** testes automatizados e verificação de tipos.
+
+### 6.2 Como rodar
+
+```bash
+pnpm install
+pnpm dev         # http://localhost:3000 — precisa de GEMINI_API_KEY no arquivo .env
+pnpm test        # testes automatizados
+pnpm typecheck   # verificação de tipos
+```
+
+Sem a `GEMINI_API_KEY`, o chat funciona só com o motor local.
 
 ---
 
@@ -251,7 +277,7 @@ Para as próximas fases do projeto, estabeleceu-se o seguinte plano de desenvolv
 
 - [ ] **Módulo de Autenticação e Prontuário Pessoal:** Integração com NextAuth/Clerk para permitir que o usuário salve seu histórico de triagens e acompanhe a evolução de seus sintomas ao longo do tempo.
 - [ ] **Exportação de Relatório Clínico em PDF:** Geração automática de um documento síntese contendo os dados vitais informados, resumo da conversa e classificação de urgência, pronto para impressão ou envio ao médico.
-- [ ] **Geolocalização Automática via GPS:** Ativação da API de geolocalização do navegador para centralizar o mapa automaticamente na posição do usuário e listar as UBSs mais próximas por ordem de distância.
+- [x] **Geolocalização via GPS:** feita na UCE III.
 - [ ] **Interface de Voz (Speech-to-Text & Text-to-Speech):** Implementação de reconhecimento e síntese de voz para permitir que idosos ou pessoas com limitações de digitação interajam conversando com o TriaSaúde.
 - [ ] **Suporte Expandido a Libras e Multilíngue:** Ampliação da acessibilidade com integração avançada do VLibras e tradução da interface para Inglês e Espanhol (visando atendimento a imigrantes).
 - [ ] **Integração com Telemedicina e Agendamento SUS:** Possibilidade de direcionar o paciente categorizado em Nível 2 diretamente para uma agenda de teleconsulta ou pré-agendamento na UBS mais próxima.

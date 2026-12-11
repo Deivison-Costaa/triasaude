@@ -24,7 +24,7 @@ const CAMPAIGNS: Array<{
   {
     icon: Syringe,
     tag: 'Vacinação',
-    status: 'Em andamento',
+    status: 'Anual',
     title: 'Campanha contra a gripe (Influenza)',
     text: 'A campanha nacional de vacinação contra a gripe acontece todo ano e protege idosos, crianças, gestantes e profissionais de saúde. A dose é gratuita nas UBSs.',
     href: 'https://www.gov.br/saude/pt-br/vacinacao',
@@ -54,7 +54,7 @@ const CAMPAIGNS: Array<{
     tag: 'Prevenção',
     status: 'Anual',
     title: 'Outubro Rosa e Novembro Azul',
-    text: 'O câncer de mama é o mais comum entre mulheres no Brasil; detectado cedo, as chances de cura podem chegar a 95%. Mamografia pelo SUS a partir dos 50 anos.',
+    text: 'O câncer de mama é o mais comum entre mulheres no Brasil; detectado cedo, as chances de cura podem chegar a 95%. Pelo SUS, mamografia de rotina dos 50 aos 74 anos, a cada dois anos; dos 40 aos 49, converse na UBS sobre fazer o exame.',
     href: 'https://www.gov.br/inca/pt-br',
     topicKey: 'cancer',
     stat: {
@@ -82,13 +82,13 @@ const CAMPAIGNS: Array<{
     tag: 'Pele',
     status: 'Verão',
     title: 'Proteção solar',
-    text: 'O câncer de pele é o mais frequente no país (cerca de 31% dos casos de câncer). Protetor FPS 30+ e sombra entre 10h e 16h.',
+    text: 'O câncer de pele é o mais frequente no país (cerca de um terço dos casos de câncer). Protetor FPS 30+ e sombra entre 10h e 16h.',
     href: 'https://www.sbd.org.br',
     topicKey: 'cancer',
     stat: {
-      value: '31,3%',
-      label: 'de todos os casos de câncer no Brasil são de pele (o tipo mais frequente)',
-      source: 'INCA, 2023-2025',
+      value: '263 mil',
+      label: 'casos de câncer de pele não melanoma por ano no Brasil (o tipo mais frequente)',
+      source: 'INCA, estimativa 2026-2028',
     },
   },
 ]

@@ -18,14 +18,11 @@ const COMMUNITY = {
   text: 'Moradores de João Pessoa - PB e região metropolitana. O projeto ajuda a população a compreender a rede assistencial e a decidir onde buscar atendimento no SUS, reduzindo barreiras de acesso à saúde.',
 }
 
-const TEAM: string[] = [
-  'Deivison Costa',
-  'Bruno Almeida dos Santos',
-  'Flávio Mesquita Marinho',
-  'Giancarlo Cavalcante',
-  'Herlan Lima',
-  'John Victor',
-]
+/** Equipe da UCE III (2026.2). */
+const TEAM: string[] = ['Deivison Costa', 'Giancarlo Cavalcante', 'Herlan Lima', 'John Victor']
+
+/** Quem também participou da primeira versão, na UCE II (2026.1). */
+const TEAM_UCE2: string[] = ['Bruno Almeida dos Santos', 'Flávio Mesquita Marinho']
 
 export function AboutSection() {
   return (
@@ -57,7 +54,8 @@ export function AboutSection() {
                 </span>
                 <h3 className="text-lg font-semibold">UFPB — Projeto de extensão</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  Centro de Informática da Universidade Federal da Paraíba.
+                  Centro de Informática da Universidade Federal da Paraíba, na disciplina UCE –
+                  Projeto Integrado III (2026.2). A primeira versão foi feita na UCE II (2026.1).
                 </p>
               </CardContent>
             </Card>
@@ -92,6 +90,9 @@ export function AboutSection() {
                     <li key={name}>{name}</li>
                   ))}
                 </ul>
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  Na UCE II, participaram também {TEAM_UCE2.join(' e ')}.
+                </p>
               </CardContent>
             </Card>
           </RevealItem>

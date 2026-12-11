@@ -80,11 +80,11 @@ const STATS: StatTile[] = [
   {
     icon: Microscope,
     kind: 'static',
-    value: 704000,
-    display: '704 mil',
+    value: 781000,
+    display: '781 mil',
     label: 'novos casos de câncer estimados por ano',
-    detail: 'Estimativa oficial para o triênio 2023–2025.',
-    source: 'Fonte: INCA, 2023-2025',
+    detail: 'Estimativa oficial para o triênio 2026–2028.',
+    source: 'Fonte: INCA, estimativa 2026-2028',
     topicKey: 'cancer',
   },
   {
@@ -379,7 +379,7 @@ export function HealthDataSection() {
 
         <Reveal className="mt-8 text-center text-xs text-muted-foreground">
           Dados oficiais: Ministério da Saúde, INCA, IBGE e OMS — consultados
-          em julho de 2026.
+          em julho e dezembro de 2026.
         </Reveal>
       </div>
     </section>

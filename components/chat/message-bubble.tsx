@@ -3,6 +3,7 @@
 import { Fragment, type ReactNode } from 'react'
 import { HeartPulse } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
+import { parseMessage, type MessageBlock } from '@/lib/format-message'
 import { SPRING } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
@@ -12,73 +13,47 @@ type MessageBubbleProps = {
   initials?: string
 }
 
-/**
- * Mini-formatador de texto (sem libs de markdown): suporta `**negrito**`,
- * linhas iniciadas por `- ` viram `<ul>`, e linhas em branco separam
- * parágrafos.
- */
-function renderInline(text: string, keyPrefix: string): ReactNode {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean)
-  return parts.map((part, i) =>
-    part.startsWith('**') && part.endsWith('**') ? (
-      <strong key={`${keyPrefix}-b-${i}`} className="font-semibold">
-        {part.slice(2, -2)}
-      </strong>
-    ) : (
-      <Fragment key={`${keyPrefix}-t-${i}`}>{part}</Fragment>
-    ),
-  )
+/** **negrito**, *itálico* e _itálico_ dentro de um trecho. */
+function renderInline(text: string): ReactNode {
+  return text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|\b_[^_]+_\b)/g).map((part, i) => {
+    if (/^\*\*.+\*\*$/.test(part)) {
+      return (
+        <strong key={i} className="font-semibold">
+          {part.slice(2, -2)}
+        </strong>
+      )
+    }
+    if (/^(\*.+\*|_.+_)$/.test(part)) return <em key={i}>{part.slice(1, -1)}</em>
+    return <Fragment key={i}>{part}</Fragment>
+  })
 }
 
-function renderFormatted(text: string): ReactNode[] {
-  const lines = text.split('\n')
-  const blocks: ReactNode[] = []
-  let paragraph: string[] = []
-  let list: string[] = []
-
-  const flushParagraph = () => {
-    if (paragraph.length) {
-      blocks.push(
-        <p key={`p-${blocks.length}`}>
-          {renderInline(paragraph.join(' '), `p-${blocks.length}`)}
-        </p>,
+function renderBlock(block: MessageBlock, key: number): ReactNode {
+  switch (block.type) {
+    case 'divider':
+      return <hr key={key} className="border-border" />
+    case 'heading':
+      return (
+        <p key={key} className="font-semibold">
+          {renderInline(block.text)}
+        </p>
       )
-      paragraph = []
-    }
-  }
-
-  const flushList = () => {
-    if (list.length) {
-      blocks.push(
-        <ul key={`ul-${blocks.length}`} className="list-disc space-y-1 pl-5">
-          {list.map((item, i) => (
-            <li key={i}>{renderInline(item, `li-${blocks.length}-${i}`)}</li>
+    case 'paragraph':
+      return <p key={key}>{renderInline(block.text)}</p>
+    default: {
+      const List = block.type === 'ordered' ? 'ol' : 'ul'
+      return (
+        <List
+          key={key}
+          className={cn('space-y-1 pl-5', block.type === 'ordered' ? 'list-decimal' : 'list-disc')}
+        >
+          {block.items.map((item, i) => (
+            <li key={i}>{renderInline(item)}</li>
           ))}
-        </ul>,
+        </List>
       )
-      list = []
     }
   }
-
-  for (const raw of lines) {
-    const line = raw.trim()
-    if (line === '') {
-      flushParagraph()
-      flushList()
-      continue
-    }
-    if (line.startsWith('- ') || line.startsWith('* ')) {
-      flushParagraph()
-      list.push(line.slice(2))
-      continue
-    }
-    flushList()
-    paragraph.push(line)
-  }
-  flushParagraph()
-  flushList()
-
-  return blocks
 }
 
 export function MessageBubble({ role, content, initials }: MessageBubbleProps) {
@@ -112,7 +87,7 @@ export function MessageBubble({ role, content, initials }: MessageBubbleProps) {
         )}
       >
         <div className="flex flex-col gap-2 break-words">
-          {content ? renderFormatted(content) : <span className="text-muted-foreground">...</span>}
+          {content ? parseMessage(content).map(renderBlock) : <span className="text-muted-foreground">...</span>}
         </div>
       </div>
     </motion.div>

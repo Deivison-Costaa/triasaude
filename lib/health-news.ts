@@ -370,12 +370,12 @@ export const HEALTH_NEWS: Record<HealthNewsTopicKey, HealthNewsTopic> = {
         url: 'https://www.oncoguia.org.br/conteudo/carretas-de-mamografia-iniciam-2026-com-ampliacao-da-faixa-etaria-para-rastreio-do-cancer-de-mama/18028/7/',
       },
       {
-        title: 'Posicionamento do INCA sobre faixa etária para rastreamento do câncer de mama',
+        title: 'Ministério da Saúde padroniza informações para acesso à mamografia no SUS',
         summary:
-          'Em nota técnica, o Instituto Nacional de Câncer (INCA) reafirma sua recomendação de rastreamento mamográfico para mulheres de 50 a 69 anos, a cada dois anos, com base em revisão de 16 metanálises e oito ensaios clínicos randomizados que não mostraram benefício consistente do exame fora dessa faixa etária. O posicionamento evidencia o debate técnico-científico no Brasil sobre até onde ampliar o rastreamento populacional, à medida que novas políticas públicas passam a garantir acesso à mamografia também para mulheres a partir dos 40 anos.',
-        source_name: 'INCA - Instituto Nacional de Câncer',
-        date: '27/01/2025',
-        url: 'https://www.inca.gov.br/publicacoes/notas-tecnicas/posicionamento-do-inca-sobre-faixa-etaria-para-rastreamento-do-cancer-de',
+          'O rastreamento de rotina passa a valer para mulheres de 50 a 74 anos, a cada dois anos. Dos 40 aos 49 anos, o exame pode ser feito mesmo sem sintomas, depois de conversar com um profissional de saúde sobre riscos e benefícios.',
+        source_name: 'Agência Gov / EBC',
+        date: 'setembro de 2025',
+        url: 'https://agenciagov.ebc.com.br/noticias/202509/ministerio-da-saude-padroniza-informacoes-para-acesso-ao-exame-de-mamografia-no-sus',
       },
     ],
   },
